@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Websetu Games — mazedaar desi game ek hi jagah. Pehla game Shadow Hunter: 1000 level, 100 meme awaaz wala stealth game — Android APK aur Windows PC dono ke liye download karo. Chhupa Bhai guard ki roshni se bach kar niklo!" />
+<link rel="icon" href="data:," />
+<title>Websetu Games — Shadow Hunter | 1000 Level Wala Meme Stealth Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070d1a; --bg2:#0b1424; --panel:#0e1930; --panel2:#12203c;
+    --line:#1e3357; --text:#eef3ff; --muted:#a7b8d4; --gold:#ffc93c;
+    --gold2:#ff9d2e; --teal:#2dd4bf; --red:#ff5d5d; --green:#4ade80;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Hind",system-ui,sans-serif; font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:"Baloo 2","Hind",sans-serif; line-height:1.15; margin:0}
+  a{color:var(--gold)}
+  img{max-width:100%; display:block}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 18px}
+  button{font-family:inherit; cursor:pointer}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,13,26,.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex; align-items:center; gap:10px; padding:10px 18px; max-width:1120px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:9px; font-family:"Baloo 2",sans-serif; font-weight:800; font-size:1.15rem; color:var(--text); text-decoration:none; white-space:nowrap}
+  .brand .moon{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#231600;display:grid;place-items:center;font-size:21px;font-weight:800;flex:none}
+  .brand .name .gold{color:var(--gold)}
+  .nav-links{display:flex; gap:2px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{color:var(--muted); text-decoration:none; font-weight:600; font-size:.95rem; padding:9px 11px; border-radius:10px; white-space:nowrap; min-height:40px; display:inline-flex; align-items:center}
+  .nav-links a:hover{color:var(--text); background:var(--panel2)}
+  .lang-btn{
+    flex:none; min-height:40px; padding:8px 14px; border-radius:999px;
+    border:1px solid var(--gold); background:transparent; color:var(--gold);
+    font-weight:700; font-size:.92rem;
+  }
+  .lang-btn:hover{background:rgba(255,201,60,.12)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; overflow:hidden}
+  .hero-img{width:100%; height:min(72vh,620px); object-fit:cover; object-position:center 38%}
+  .hero-shade{position:absolute; inset:0; background:linear-gradient(180deg,rgba(7,13,26,.25) 0%,rgba(7,13,26,0) 35%,rgba(7,13,26,.72) 78%,var(--bg) 100%)}
+  .hero-text{position:absolute; left:0; right:0; bottom:0; padding-bottom:26px}
+  .hero-tag{display:inline-block; background:rgba(255,201,60,.16); border:1px solid rgba(255,201,60,.55); color:var(--gold); font-weight:700; font-size:.88rem; padding:5px 13px; border-radius:999px; margin-bottom:12px}
+  .hero h1{font-size:clamp(2.5rem,8vw,4.6rem); font-weight:800; letter-spacing:.5px; text-shadow:0 4px 24px rgba(0,0,0,.7)}
+  .hero h1 .gold{color:var(--gold)}
+  .hero-sub{max-width:640px; font-size:clamp(1.02rem,2.6vw,1.22rem); color:#dbe6fa; margin:10px 0 20px; text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; min-height:52px;
+    padding:13px 26px; border-radius:999px; font-weight:700; font-size:1.05rem;
+    text-decoration:none; border:1px solid transparent;
+  }
+  .btn-play{background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#231600; box-shadow:0 8px 26px rgba(255,157,46,.35)}
+  .btn-play:hover{filter:brightness(1.07)}
+  .btn-ghost{background:rgba(14,25,48,.75); color:var(--text); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .hero-note{margin-top:12px; color:var(--muted); font-size:.92rem}
+
+  /* ---------- Stats ---------- */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:-6px 0 8px}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px 10px; text-align:center}
+  .stat b{display:block; font-family:"Baloo 2",sans-serif; font-size:clamp(1.5rem,4.5vw,2.1rem); color:var(--gold); line-height:1.1}
+  .stat span{color:var(--muted); font-size:.9rem; font-weight:600}
+
+  /* ---------- Sections ---------- */
+  section{padding:52px 0 8px}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:clamp(1.7rem,5vw,2.4rem); font-weight:800}
+  .sec-head h2 .gold{color:var(--gold)}
+  .sec-head p{color:var(--muted); max-width:680px; margin:8px 0 0}
+  .grid{display:grid; gap:14px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .card h3{font-size:1.18rem; margin-bottom:6px}
+  .card p{margin:0; color:var(--muted); font-size:.98rem}
+  .ico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:23px;margin-bottom:12px;background:var(--panel2);border:1px solid var(--line)}
+
+  /* ---------- Our games ---------- */
+  .game-card{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel)}
+  .game-card img{width:100%; height:230px; object-fit:cover; object-position:center 38%}
+  .game-body{padding:18px 20px 20px}
+  .game-body h3{font-size:1.45rem}
+  .game-body p{margin:5px 0 14px; color:var(--muted); font-size:.98rem}
+  .game-badge{display:inline-block; font-size:.8rem; font-weight:800; color:#231600; background:linear-gradient(135deg,var(--gold),var(--gold2)); padding:3px 11px; border-radius:999px; margin-bottom:9px}
+  .game-soon{border:2px dashed var(--line); border-radius:var(--radius); display:grid; place-items:center; text-align:center; padding:34px 22px; background:rgba(14,25,48,.45)}
+  .game-soon .plus-big{font-family:"Baloo 2",sans-serif; font-size:2.6rem; font-weight:800; color:var(--gold); line-height:1}
+  .game-soon h3{font-size:1.25rem; margin:8px 0 5px}
+  .game-soon p{margin:0; color:var(--muted); font-size:.96rem; max-width:340px}
+
+  /* ---------- Zones ---------- */
+  .zone{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--panel)}
+  .zone img{width:100%; height:210px; object-fit:cover}
+  .zone-body{padding:16px 18px 18px}
+  .zone-body h3{font-size:1.15rem}
+  .zone-body p{margin:4px 0 0; color:var(--muted); font-size:.95rem}
+  .zone-lvl{display:inline-block; margin-top:10px; font-size:.82rem; font-weight:700; color:var(--teal); background:rgba(45,212,191,.12); border:1px solid rgba(45,212,191,.4); padding:3px 10px; border-radius:999px}
+  .zone-list{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+  .zone-list span{background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:.92rem; font-weight:600; color:#cfe0f7}
+  .zone-list span b{color:var(--gold); font-weight:700}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; counter-reset:step}
+  .step{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .step .num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#231600;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.15rem;display:grid;place-items:center;margin-bottom:12px}
+  .step h3{font-size:1.08rem; margin-bottom:5px}
+  .step p{margin:0; color:var(--muted); font-size:.95rem}
+
+  /* ---------- Download ---------- */
+  .dl-card{display:grid; grid-template-columns:1fr 1.15fr; border:1px solid var(--line); border-radius:22px; overflow:hidden; background:linear-gradient(150deg,#14264a,#0e1930 62%)}
+  .dl-card>img{width:100%; height:100%; min-height:320px; object-fit:cover; object-position:center 38%}
+  .dl-body{padding:26px}
+  .dl-body h3{font-size:1.6rem; margin-bottom:6px}
+  .dl-body>p{margin:0; color:var(--muted); font-size:.99rem}
+  .dl-meta{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 18px}
+  .dl-meta span{background:rgba(7,13,26,.55); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:.9rem; font-weight:700; color:#dbe6fa}
+  .dl-meta span b{color:var(--gold)}
+  .btn-download{font-size:1.15rem; padding:16px 34px}
+  .dl-btns{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .btn-pack{background:rgba(45,212,191,.12); color:var(--teal); border-color:rgba(45,212,191,.55)}
+  .btn-pack:hover{border-color:var(--teal)}
+  .btn-windows{background:rgba(56,150,255,.14); color:#8fc4ff; border-color:rgba(56,150,255,.6)}
+  .btn-windows:hover{border-color:#3896ff}
+  .dl-card-win{margin-top:16px; background:linear-gradient(150deg,#12315e,#0e1930 62%)}
+  .dl-keys{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
+  .dl-keys span{background:rgba(7,13,26,.55); border:1px solid var(--line); border-radius:10px; padding:7px 12px; font-size:.92rem; font-weight:700; color:#dbe6fa}
+  .dl-keys b{color:#8fc4ff}
+  .btn-soon{background:rgba(14,25,48,.6); color:var(--muted); border-color:var(--line); cursor:not-allowed; opacity:.85}
+  .pack-dl{margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .dl-steps{margin:18px 0 0; padding-left:22px; color:#dbe6fa; font-size:.98rem}
+  .dl-steps li{margin:6px 0}
+  .dl-note{margin-top:14px; color:var(--muted); font-size:.93rem}
+  .dl-note b{color:var(--teal)}
+  @media (max-width:760px){
+    .dl-card{grid-template-columns:1fr}
+    .dl-card>img{min-height:0; height:210px}
+    .dl-body{padding:20px}
+  }
+
+  /* ---------- Meme pack ---------- */
+  .pack{background:linear-gradient(150deg,#14264a,#0e1930 60%); border:1px solid var(--line); border-radius:22px; padding:26px}
+  .free-tag{display:inline-block; background:rgba(74,222,128,.15); border:1px solid rgba(74,222,128,.5); color:var(--green); font-weight:800; padding:4px 13px; border-radius:999px; font-size:.88rem; margin-bottom:10px}
+  .pack ol{margin:14px 0 0; padding-left:22px; color:#dbe6fa}
+  .pack ol li{margin:7px 0}
+  .pack .note{color:var(--muted); font-size:.95rem; margin-top:14px}
+
+  /* ---------- Updates / FAQ / legal ---------- */
+  .update{display:flex; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:12px}
+  .ver{flex:none; align-self:flex-start; font-family:"Baloo 2",sans-serif; font-weight:800; color:#231600; background:linear-gradient(135deg,var(--gold),var(--gold2)); border-radius:10px; padding:5px 12px; font-size:.95rem}
+  .ver.soon{background:var(--panel2); color:var(--teal); border:1px solid rgba(45,212,191,.45)}
+  .update h3{font-size:1.08rem; margin-bottom:4px}
+  .update ul{margin:0; padding-left:19px; color:var(--muted); font-size:.96rem}
+  .update ul li{margin:3px 0}
+  details{background:var(--panel); border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden}
+  summary{padding:16px 18px; font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:52px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-family:"Baloo 2",sans-serif; font-size:1.4rem; color:var(--gold); flex:none}
+  details[open] summary::after{content:"–"}
+  details .ans{padding:0 18px 17px; color:var(--muted); font-size:.98rem}
+  .legal{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px}
+  .legal h3{margin:16px 0 5px; font-size:1.05rem}
+  .legal h3:first-child{margin-top:0}
+  .legal p{margin:0; color:var(--muted); font-size:.97rem}
+  .legal .date{color:var(--teal); font-weight:700; font-size:.9rem}
+
+  /* ---------- Roadmap ---------- */
+  .road{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .road .card ul{list-style:none; margin:12px 0 0; padding:0}
+  .road .card li{padding:9px 0; border-top:1px solid var(--line); font-size:.97rem; color:#dbe6fa}
+  .road .card li:first-child{border-top:none}
+  .road .card li small{display:block; color:var(--muted); font-size:.88rem}
+  .tick{color:var(--green); font-weight:800}
+  .plus{color:var(--gold); font-weight:800}
+
+  footer{margin-top:64px; border-top:1px solid var(--line); background:var(--bg2); padding:34px 0 40px}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:26px}
+  footer h3{font-size:1.05rem; margin-bottom:10px}
+  footer p, footer a{color:var(--muted); font-size:.95rem}
+  footer a{display:block; padding:5px 0; text-decoration:none; min-height:32px}
+  footer a:hover{color:var(--gold)}
+  .foot-base{margin-top:26px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between}
+
+  @media (max-width:860px){
+    .grid-3{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .road{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .nav-links a{padding:9px 8px; font-size:.9rem}
+  }
+  @media (max-width:560px){
+    .grid-3,.grid-2,.steps{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .hero-img{height:64vh}
+    .btn{width:100%; justify-content:center}
+    .foot-grid{grid-template-columns:1fr}
+    .brand{font-size:1.08rem}
+    .nav-in{flex-wrap:wrap; padding-bottom:6px}
+    .nav-links{order:3; width:100%; margin-left:0; overflow:visible; flex-wrap:wrap}
+    .lang-btn{margin-left:auto}
+    section{padding-top:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#home" aria-label="Websetu Games — home"><span class="moon">W</span><span class="name">Websetu <span class="gold">Games</span></span></a>
+    <div class="nav-links">
+      <a href="#games" data-hi="Hamare Game" data-en="Our Games">Hamare Game</a>
+      <a href="#game">Shadow Hunter</a>
+      <a href="#download" data-hi="⬇ Download" data-en="⬇ Download">⬇ Download</a>
+      <a href="#zones" data-hi="Jagah" data-en="Places">Jagah</a>
+      <a href="#how" data-hi="Kaise Khelein" data-en="How to Play">Kaise Khelein</a>
+      <a href="#pack" data-hi="Meme Pack" data-en="Meme Pack">Meme Pack</a>
+      <a href="#faq" data-hi="Sawal-Jawab" data-en="FAQ">Sawal-Jawab</a>
+      <a href="#privacy" data-hi="Privacy" data-en="Privacy">Privacy</a>
+    </div>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Language badlo / Switch language">English</button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <img class="hero-img" src="assets/hero-poster.webp" alt="Chhupa Bhai godown me dibbon ke peeche chhupa hai, do guard mashaal ki roshni se use dhoondh rahe hain" />
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <div class="wrap">
+      <span class="hero-tag" data-hi="Websetu Games ka Pehla Game · Bilkul Free" data-en="The First Game from Websetu Games · Completely Free">Websetu Games ka Pehla Game · Bilkul Free</span>
+      <h1>SHADOW <span class="gold">HUNTER</span></h1>
+      <p class="hero-sub" data-hi="Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!" data-en="Chhupa Bhai — big moustache, black sunglasses, black cap. Dodge the guards' light, sneak past them, and win every level with funny meme sounds!">Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!</p>
+      <div class="cta-row">
+        <a class="btn btn-play btn-download" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ Android APK Download" data-en="⬇ Download Android APK">⬇ Android APK Download</a>
+        <a class="btn btn-windows" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter-Windows.zip" download data-hi="🪟 Windows PC Download" data-en="🪟 Download for Windows PC">🪟 Windows PC Download</a>
+        <a class="btn btn-ghost" href="#pack" data-hi="🎬 Meme Pack File" data-en="🎬 Meme Pack File">🎬 Meme Pack File</a>
+      </div>
+      <p class="hero-note" data-hi="Android APK v6.6 (98.31 MB) · Windows PC ZIP (224 MB) · Meme Pack file bhi — teeno download option neeche hain" data-en="Android APK v6.6 (98.31 MB) · Windows PC ZIP (224 MB) · Meme Pack file too — all three download options are below">Android APK v6.6 (98.31 MB) · Windows PC ZIP (224 MB) · Meme Pack file bhi — teeno download option neeche hain</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" style="margin-top:22px">
+    <div class="stat"><b>1000</b><span data-hi="Level" data-en="Levels">Level</span></div>
+    <div class="stat"><b>100</b><span data-hi="Meme Awaaz" data-en="Meme Sounds">Meme Awaaz</span></div>
+    <div class="stat"><b>100</b><span data-hi="Alag Jagah (Ground)" data-en="Different Places">Alag Jagah (Ground)</span></div>
+    <div class="stat"><b>10</b><span data-hi="Bade Boss" data-en="Big Bosses">Bade Boss</span></div>
+  </div>
+
+  <!-- ===== OUR GAMES ===== -->
+  <section id="games">
+    <div class="sec-head">
+      <h2><span data-hi="Websetu Games ke" data-en="Games from">Websetu Games ke</span> <span class="gold" data-hi="game" data-en="Websetu Games">game</span></h2>
+      <p data-hi="Ek naam, saare game. Pehla game taiyaar hai — aage jo bhi naya game banega, wo yahi isi naam ke neeche judega." data-en="One name, all our games. The first game is ready — every new game we make will join here under the same name.">Ek naam, saare game. Pehla game taiyaar hai — aage jo bhi naya game banega, wo yahi isi naam ke neeche judega.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="game-card">
+        <img src="assets/hero-poster.webp" alt="Shadow Hunter — Chhupa Bhai godown me dibbon ke peeche chhupa hai, guard mashaal ki roshni se dhoondh rahe hain" loading="lazy" />
+        <div class="game-body">
+          <span class="game-badge" data-hi="★ Pehla Game — Download Karo" data-en="★ First Game — Download Now">★ Pehla Game — Download Karo</span>
+          <h3>Shadow Hunter</h3>
+          <p data-hi="1000 level, 100 meme awaaz, 100 jagah aur 10 bade boss. Guard ki roshni se bacho, Chhupa Bhai ko jeetao!" data-en="1000 levels, 100 meme sounds, 100 places and 10 big bosses. Dodge the guards' light and get Chhupa Bhai through!">1000 level, 100 meme awaaz, 100 jagah aur 10 bade boss. Guard ki roshni se bacho, Chhupa Bhai ko jeetao!</p>
+          <div class="cta-row">
+            <a class="btn btn-play" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ Android APK" data-en="⬇ Android APK">⬇ Android APK</a>
+            <a class="btn btn-windows" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter-Windows.zip" download data-hi="🪟 Windows PC" data-en="🪟 Windows PC">🪟 Windows PC</a>
+            <a class="btn btn-ghost" href="#pack" data-hi="🎬 Meme Pack" data-en="🎬 Meme Pack">🎬 Meme Pack</a>
+          </div>
+        </div>
+      </div>
+      <div class="game-soon">
+        <div>
+          <div class="plus-big">+</div>
+          <h3 data-hi="Agla game jald aa raha hai" data-en="The next game is coming soon">Agla game jald aa raha hai</h3>
+          <p data-hi="Naya game bante hi yahi Websetu Games ke neeche judega — ek hi naam yaad rakho, saare game yahi milenge." data-en="As soon as the next game is ready, it will join right here under Websetu Games — remember one name, find every game here.">Naya game bante hi yahi Websetu Games ke neeche judega — ek hi naam yaad rakho, saare game yahi milenge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DOWNLOAD ===== -->
+  <section id="download">
+    <div class="sec-head">
+      <h2><span data-hi="Shadow Hunter" data-en="Download">Shadow Hunter</span> <span class="gold" data-hi="Download Karo" data-en="Shadow Hunter">Download Karo</span></h2>
+      <p data-hi="Teeno download option yahi hain — Android phone ke liye APK, laptop/PC ke liye Windows ZIP, aur saath me Meme Pack file. Jo chahiye, wahi download karo." data-en="All three download options are here — the APK for Android phones, the Windows ZIP for laptops/PCs, and the Meme Pack file alongside. Download whichever you need.">Teeno download option yahi hain — Android phone ke liye APK, laptop/PC ke liye Windows ZIP, aur saath me Meme Pack file. Jo chahiye, wahi download karo.</p>
+    </div>
+    <div class="dl-card">
+      <img src="assets/hero-poster.webp" alt="Chhupa Bhai godown me dibbon ke peeche chhupa hai, guard mashaal ki roshni se dhoondh rahe hain" loading="lazy" />
+      <div class="dl-body">
+        <span class="free-tag" data-hi="✓ Bilkul Free" data-en="✓ Completely Free">✓ Bilkul Free</span>
+        <h3>Shadow Hunter — Android APK</h3>
+        <p data-hi="1000 level, 100 meme awaaz, 100 jagah, 10 bade boss. Ek baar download karo, hamesha phone me khelo." data-en="1000 levels, 100 meme sounds, 100 places, 10 big bosses. Download once, play on your phone anytime.">1000 level, 100 meme awaaz, 100 jagah, 10 bade boss. Ek baar download karo, hamesha phone me khelo.</p>
+        <div class="dl-meta">
+          <span><b>v6.6</b> <span data-hi="Naya Version" data-en="Latest Version">Naya Version</span></span>
+          <span><b>98.31 MB</b> <span data-hi="Size" data-en="Size">Size</span></span>
+          <span><b>Android</b></span>
+          <span data-hi="Offline bhi chalega" data-en="Works offline too">Offline bhi chalega</span>
+        </div>
+        <div class="dl-btns">
+          <a class="btn btn-play btn-download" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ APK Download Karo" data-en="⬇ Download APK">⬇ APK Download Karo</a>
+          <a class="btn btn-windows" href="#windows-download" data-hi="🪟 Windows Wala Neeche Hai" data-en="🪟 Windows Version Below">🪟 Windows Wala Neeche Hai</a>
+          <a class="btn btn-pack" href="#pack" data-hi="🎬 Meme Pack File — Jald Aa Raha Hai" data-en="🎬 Meme Pack File — Coming Soon">🎬 Meme Pack File — Jald Aa Raha Hai</a>
+        </div>
+        <p class="dl-note"><b data-hi="Meme Pack file:" data-en="Meme Pack file:">Meme Pack file:</b> <span data-hi="pack file ka asal download hosting ke baad chalega. Abhi button dabane par neeche Meme Pack wala hissa khulega, jahan pack lagane ke step diye hain." data-en="the actual pack file download will work after hosting. For now, the button opens the Meme Pack section below, where the steps to load a pack are given.">pack file ka asal download hosting ke baad chalega. Abhi button dabane par neeche Meme Pack wala hissa khulega, jahan pack lagane ke step diye hain.</span></p>
+        <ol class="dl-steps">
+          <li data-hi="Upar wale button se APK file download karo." data-en="Download the APK file from the button above.">Upar wale button se APK file download karo.</li>
+          <li data-hi="Download hui file kholo aur Install dabao." data-en="Open the downloaded file and tap Install.">Download hui file kholo aur Install dabao.</li>
+          <li data-hi="Phone agar “unknown app” ke liye Allow poochhe to Allow kar do — Play Store ke bahar se install karne par ye normal hai." data-en="If your phone asks to Allow “unknown apps”, allow it — this is normal when installing outside the Play Store.">Phone agar “unknown app” ke liye Allow poochhe to Allow kar do — Play Store ke bahar se install karne par ye normal hai.</li>
+          <li data-hi="Game kholo aur PLAY dabao — 1000 level taiyaar hain!" data-en="Open the game and tap PLAY — 1000 levels are ready!">Game kholo aur PLAY dabao — 1000 level taiyaar hain!</li>
+        </ol>
+        <p class="dl-note"><b data-hi="Progress safe:" data-en="Progress safe:">Progress safe:</b> <span data-hi="purana version hai to naya usi par install ho jayega — level, coin aur dress sab bache rahenge. Net sirf ad ke liye chahiye, game bina net ke bhi poora chalta hai." data-en="if you have an older version, the new one installs over it — your level, coins and dresses stay safe. Internet is only needed for ads; the game plays fully offline.">purana version hai to naya usi par install ho jayega — level, coin aur dress sab bache rahenge. Net sirf ad ke liye chahiye, game bina net ke bhi poora chalta hai.</span></p>
+      </div>
+    </div>
+
+    <div class="dl-card dl-card-win" id="windows-download">
+      <img src="assets/zone-haveli.webp" alt="Raat me haveli ka aangan, guard mashaal liye ghoom raha hai — Shadow Hunter Windows PC par bhi khelo" loading="lazy" />
+      <div class="dl-body">
+        <span class="free-tag" data-hi="✓ Bilkul Free · Laptop / PC Ke Liye" data-en="✓ Completely Free · For Laptop / PC">✓ Bilkul Free · Laptop / PC Ke Liye</span>
+        <h3 data-hi="Shadow Hunter — Windows PC" data-en="Shadow Hunter — Windows PC">Shadow Hunter — Windows PC</h3>
+        <p data-hi="Poora game computer par — wahi 1000 level, 100 meme awaaz, 100 jagah, 10 bade boss aur Meme Pack upload bhi. Keyboard se khelo, badi screen par maza lo." data-en="The full game on computer — the same 1000 levels, 100 meme sounds, 100 places, 10 big bosses and Meme Pack upload too. Play with the keyboard on a big screen.">Poora game computer par — wahi 1000 level, 100 meme awaaz, 100 jagah, 10 bade boss aur Meme Pack upload bhi. Keyboard se khelo, badi screen par maza lo.</p>
+        <div class="dl-meta">
+          <span><b>224 MB</b> <span data-hi="ZIP Size" data-en="ZIP Size">ZIP Size</span></span>
+          <span><b>Windows</b> <span data-hi="Laptop / PC" data-en="Laptop / PC">Laptop / PC</span></span>
+          <span data-hi="Offline bhi chalega" data-en="Works offline too">Offline bhi chalega</span>
+          <span data-hi="PC par ad nahi aayega" data-en="No ads on PC">PC par ad nahi aayega</span>
+        </div>
+        <div class="dl-btns">
+          <a class="btn btn-windows btn-download" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter-Windows.zip" download data-hi="⬇ Windows ZIP Download Karo" data-en="⬇ Download Windows ZIP">⬇ Windows ZIP Download Karo</a>
+          <a class="btn btn-pack" href="#pack" data-hi="🎬 Meme Pack File — Jald Aa Raha Hai" data-en="🎬 Meme Pack File — Coming Soon">🎬 Meme Pack File — Jald Aa Raha Hai</a>
+        </div>
+        <div class="dl-keys">
+          <span><b>W A S D</b> / <b data-hi="Arrow Key" data-en="Arrow Keys">Arrow Key</b> — <span data-hi="hero chalega" data-en="move the hero">hero chalega</span></span>
+          <span><b>Space</b> — <span data-hi="vaar karo" data-en="attack">vaar karo</span></span>
+        </div>
+        <ol class="dl-steps">
+          <li data-hi="Upar wale button se Windows ZIP file download karo (224 MB — game ke saath PC wala system bhi andar hai, isliye file badi hai)." data-en="Download the Windows ZIP file from the button above (224 MB — the PC system is inside with the game, so the file is big).">Upar wale button se Windows ZIP file download karo (224 MB — game ke saath PC wala system bhi andar hai, isliye file badi hai).</li>
+          <li data-hi="ZIP file ko unzip (extract) karo." data-en="Unzip (extract) the ZIP file.">ZIP file ko unzip (extract) karo.</li>
+          <li data-hi="Folder ke andar Shadow Hunter.exe double-click karo — game khul jayega." data-en="Double-click Shadow Hunter.exe inside the folder — the game will open.">Folder ke andar Shadow Hunter.exe double-click karo — game khul jayega.</li>
+          <li data-hi="Agar “Windows protected your PC” aaye to More info → Run anyway dabao." data-en="If “Windows protected your PC” appears, click More info → Run anyway.">Agar “Windows protected your PC” aaye to More info → Run anyway dabao.</li>
+          <li data-hi="WASD / arrow key se hero chalao, Space se vaar karo — 1000 level taiyaar hain!" data-en="Move the hero with WASD / arrow keys and attack with Space — 1000 levels are ready!">WASD / arrow key se hero chalao, Space se vaar karo — 1000 level taiyaar hain!</li>
+        </ol>
+        <p class="dl-note"><b data-hi="Meme Pack file PC par bhi:" data-en="Meme Pack file on PC too:">Meme Pack file PC par bhi:</b> <span data-hi="pack file lagane ka tareeka phone jaisa hi hai — game me 🎬 Meme Pack → 📦 Apna Meme Pack Lagao. Pack file ka asal download hosting ke baad chalega; abhi button neeche wale Meme Pack hisse par le jata hai." data-en="loading a pack works just like on the phone — in the game, 🎬 Meme Pack → 📦 Load Your Meme Pack. The actual pack file download will work after hosting; for now the button opens the Meme Pack section below.">pack file lagane ka tareeka phone jaisa hi hai — game me 🎬 Meme Pack → 📦 Apna Meme Pack Lagao. Pack file ka asal download hosting ke baad chalega; abhi button neeche wale Meme Pack hisse par le jata hai.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section id="game">
+    <div class="sec-head">
+      <h2 data-hi="Shadow Hunter me kya-kya hai?" data-en="What's in Shadow Hunter?">Shadow Hunter me kya-kya hai?</h2>
+      <p data-hi="Ye seedha-saadha game nahi hai — chhupna, bachna, sahi time par nikalna aur meme awaaz par hasna, sab ek saath hai." data-en="This is not a simple game — hiding, dodging, timing your move and laughing at meme sounds, all together.">Ye seedha-saadha game nahi hai — chhupna, bachna, sahi time par nikalna aur meme awaaz par hasna, sab ek saath hai.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><div class="ico">🔦</div>
+        <h3 data-hi="Guard ki Roshni se Bacho" data-en="Dodge the Guard's Light">Guard ki Roshni se Bacho</h3>
+        <p data-hi="Har guard ke saamne roshni ka ghera hai. Usme aaye to guard peeche pad jayega. Dibbon ke peeche chhupo, sahi pal par niklo." data-en="Every guard has a cone of light in front. Step into it and he will chase you. Hide behind crates and move at the right moment.">Har guard ke saamne roshni ka ghera hai. Usme aaye to guard peeche pad jayega. Dibbon ke peeche chhupo, sahi pal par niklo.</p>
+      </div>
+      <div class="card"><div class="ico">🎭</div>
+        <h3 data-hi="100 Meme Awaaz" data-en="100 Meme Sounds">100 Meme Awaaz</h3>
+        <p data-hi="Entry, chhupna, bhaagna, pakde jaana, jeetna — har haal ke liye alag meme awaaz. Ek level me ek meme sirf ek baar, to har baar naya maza." data-en="Entry, hiding, running, getting caught, winning — a different meme sound for every moment. Each meme plays only once per level, so it stays fresh.">Entry, chhupna, bhaagna, pakde jaana, jeetna — har haal ke liye alag meme awaaz. Ek level me ek meme sirf ek baar, to har baar naya maza.</p>
+      </div>
+      <div class="card"><div class="ico">👑</div>
+        <h3 data-hi="Boss Level" data-en="Boss Levels">Boss Level</h3>
+        <p data-hi="Har 50 level par mini-boss, har 100 level par bada boss. Level 100 par Boss Kaal Bhai — 3 hit aur 4 guard ke saath!" data-en="A mini-boss every 50 levels and a big boss every 100. At Level 100, Boss Kaal Bhai waits — 3 hits and 4 guards!">Har 50 level par mini-boss, har 100 level par bada boss. Level 100 par Boss Kaal Bhai — 3 hit aur 4 guard ke saath!</p>
+      </div>
+      <div class="card"><div class="ico">💎</div>
+        <h3 data-hi="Gem, Coin aur Mission" data-en="Gems, Coins & Missions">Gem, Coin aur Mission</h3>
+        <p data-hi="Level me gem uthao, coin kamao, star jeeto. Gem, Ghost aur Chaabi — teen type ke mission har level ko alag banate hain." data-en="Pick up gems, earn coins, win stars. Gem, Ghost and Key missions make every level feel different.">Level me gem uthao, coin kamao, star jeeto. Gem, Ghost aur Chaabi — teen type ke mission har level ko alag banate hain.</p>
+      </div>
+      <div class="card"><div class="ico">👕</div>
+        <h3 data-hi="Dress aur Topi Unlock" data-en="Unlock Dresses & Caps">Dress aur Topi Unlock</h3>
+        <p data-hi="Coin se Chhupa Bhai ki nayi dress aur topi kholo. Aage ke level, naye style!" data-en="Use coins to unlock new dresses and caps for Chhupa Bhai. Higher levels, new styles!">Coin se Chhupa Bhai ki nayi dress aur topi kholo. Aage ke level, naye style!</p>
+      </div>
+      <div class="card"><div class="ico">🕵️</div>
+        <h3 data-hi="Naam Wale Guard" data-en="Guards With Names">Naam Wale Guard</h3>
+        <p data-hi="Ramlal, Bholu, Taklu, Pintu, Chotu — har guard ka apna naam aur apna look. Kuch tez, kuch dhaal wale, kuch chaabi-daar!" data-en="Ramlal, Bholu, Taklu, Pintu, Chotu — every guard has his own name and look. Some are fast, some carry shields, some guard the key!">Ramlal, Bholu, Taklu, Pintu, Chotu — har guard ka apna naam aur apna look. Kuch tez, kuch dhaal wale, kuch chaabi-daar!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ZONES ===== -->
+  <section id="zones">
+    <div class="sec-head">
+      <h2><span data-hi="Har 10 level par" data-en="A new place every">Har 10 level par</span> <span class="gold" data-hi="nayi jagah" data-en="10 levels">nayi jagah</span></h2>
+      <p data-hi="Godown se shuru karke haveli, jungle, barf wala adda, kila, train yard... kul 100 alag ground. Aakhri me Maha Kaal ka adda!" data-en="From the godown to the haveli, jungle, snowy hideout, fort, train yard... 100 different grounds in all. And at the end, Maha Kaal's den!">Godown se shuru karke haveli, jungle, barf wala adda, kila, train yard... kul 100 alag ground. Aakhri me Maha Kaal ka adda!</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="zone">
+        <img src="assets/zone-haveli.webp" alt="Raat me haveli ka aangan, guard mashaal liye ghoom raha hai aur Chhupa Bhai ki parchaai khambhe ke peeche hai" loading="lazy" />
+        <div class="zone-body">
+          <h3 data-hi="Haveli" data-en="The Haveli">Haveli</h3>
+          <p data-hi="Purani haveli ke aangan me khambhon ke peeche chhup-chhup ke niklo." data-en="Sneak through the old haveli courtyard, hiding behind its pillars.">Purani haveli ke aangan me khambhon ke peeche chhup-chhup ke niklo.</p>
+          <span class="zone-lvl" data-hi="Shuru ke level" data-en="Early levels">Shuru ke level</span>
+        </div>
+      </div>
+      <div class="zone">
+        <img src="assets/zone-jungle.webp" alt="Jungle camp me tent aur aag, guard mashaal liye khada hai aur Chhupa Bhai patte ke peeche se jhaank raha hai" loading="lazy" />
+        <div class="zone-body">
+          <h3 data-hi="Jungle Camp" data-en="Jungle Camp">Jungle Camp</h3>
+          <p data-hi="Tent, aag aur jugnu — jungle camp me patton ke peeche se rasta banao." data-en="Tents, campfire and fireflies — find your way through the jungle camp.">Tent, aag aur jugnu — jungle camp me patton ke peeche se rasta banao.</p>
+          <span class="zone-lvl" data-hi="Beech ke level" data-en="Mid levels">Beech ke level</span>
+        </div>
+      </div>
+      <div class="zone">
+        <img src="assets/zone-barf.webp" alt="Barf wale pahadi adda me guard mashaal liye hai aur Chhupa Bhai barf ke aadmi ke peeche chhupa hai" loading="lazy" />
+        <div class="zone-body">
+          <h3 data-hi="Barf Wala Adda" data-en="Snowy Hideout">Barf Wala Adda</h3>
+          <p data-hi="Barf me pairon ke nishaan bhi dushman hain — thand me sambhal ke chalo!" data-en="In the snow, even your footprints give you away — tread carefully!">Barf me pairon ke nishaan bhi dushman hain — thand me sambhal ke chalo!</p>
+          <span class="zone-lvl" data-hi="Aage ke level" data-en="Later levels">Aage ke level</span>
+        </div>
+      </div>
+    </div>
+    <div class="zone-list" aria-label="Saari jagah">
+      <span><b>1–100</b> Godown · Haveli · Jungle Camp · Factory</span>
+      <span><b>101–500</b> Barf Wala Adda · Kila · Train Yard · Lab · Purana Kila · Boss Ka Adda</span>
+      <span><b>501–600</b> Safar</span>
+      <span><b>601–700</b> Samundar</span>
+      <span><b>701–800</b> Pahad-Jungle</span>
+      <span><b>801–900</b> Registan-Barf</span>
+      <span><b>901–1000</b> Maha Kaal</span>
+    </div>
+  </section>
+  <!-- ===== HOW TO PLAY ===== -->
+  <section id="how">
+    <div class="sec-head">
+      <h2 data-hi="Kaise khelna hai?" data-en="How to play?">Kaise khelna hai?</h2>
+      <p data-hi="Seekhna ek minute ka kaam hai, master banna 1000 level ka!" data-en="One minute to learn, 1000 levels to master!">Seekhna ek minute ka kaam hai, master banna 1000 level ka!</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div>
+        <h3 data-hi="Tap Karo, Hero Chalega" data-en="Tap and He Moves">Tap Karo, Hero Chalega</h3>
+        <p data-hi="Jahan tap karoge, Chhupa Bhai wahan jayega. Settings me finger-drag wala tareeka bhi hai — ungli ghumao, sunehra arrow rasta dikhayega. Windows PC par WASD / arrow key + Space." data-en="Tap anywhere and Chhupa Bhai walks there. Settings also has finger-drag — slide your finger and a golden arrow shows the way. On Windows PC, WASD / arrow keys + Space.">Jahan tap karoge, Chhupa Bhai wahan jayega. Settings me finger-drag wala tareeka bhi hai — ungli ghumao, sunehra arrow rasta dikhayega. Computer par WASD + Space.</p>
+      </div>
+      <div class="step"><div class="num">2</div>
+        <h3 data-hi="Roshni se Bacho" data-en="Stay Out of the Light">Roshni se Bacho</h3>
+        <p data-hi="Guard ke saamne wali roshni me mat aao. Dibbe, deewaar aur andhere ka fayda uthao. Guard ne dekh liya to bhaago — wo peeche aayega!" data-en="Never step into the light in front of a guard. Use crates, walls and darkness. If he spots you, run — he will chase!">Guard ke saamne wali roshni me mat aao. Dibbe, deewaar aur andhere ka fayda uthao. Guard ne dekh liya to bhaago — wo peeche aayega!</p>
+      </div>
+      <div class="step"><div class="num">3</div>
+        <h3 data-hi="Peeche se Chupke" data-en="Sneak From Behind">Peeche se Chupke</h3>
+        <p data-hi="Guard ke peeche se chupke se pahuncho aur use gira do. Paas wale guard ko shak hoga, door wale ko pata bhi nahi chalega." data-en="Creep up behind a guard and take him down quietly. Only nearby guards will get suspicious — far ones won't even know.">Guard ke peeche se chupke se pahuncho aur use gira do. Paas wale guard ko shak hoga, door wale ko pata bhi nahi chalega.</p>
+      </div>
+      <div class="step"><div class="num">4</div>
+        <h3 data-hi="Mission Poora, Star Jeeto" data-en="Finish the Mission, Win Stars">Mission Poora, Star Jeeto</h3>
+        <p data-hi="Saare target khatam karo, gem uthao, chaabi se darwaza kholo. Achha khelo to 3 star — aur coin se nayi dress-topi!" data-en="Finish all targets, grab gems, open doors with keys. Play well for 3 stars — and spend coins on new dresses and caps!">Saare target khatam karo, gem uthao, chaabi se darwaza kholo. Achha khelo to 3 star — aur coin se nayi dress-topi!</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== MEME PACK ===== -->
+  <section id="pack">
+    <div class="sec-head">
+      <h2><span data-hi="Apna" data-en="Your Own">Apna</span> <span class="gold">Meme Pack</span></h2>
+      <p data-hi="Game ki 100 meme awaaz pasand hai, par apni awaaz lagani hai? Ek file me 100 meme wala pack game me lagao — phir sirf tumhari file wali awaaz bajegi." data-en="Love the game's 100 meme sounds but want your own? Load a one-file pack of 100 memes into the game — then only your file's sounds will play.">Game ki 100 meme awaaz pasand hai, par apni awaaz lagani hai? Ek file me 100 meme wala pack game me lagao — phir sirf tumhari file wali awaaz bajegi.</p>
+    </div>
+    <div class="pack">
+      <span class="free-tag" data-hi="✓ Bilkul Free — Coin Nahi Lagega" data-en="✓ Completely Free — No Coins Needed">✓ Bilkul Free — Coin Nahi Lagega</span>
+      <h3 class="display" style="font-size:1.35rem" data-hi="Pack kaise lagayein?" data-en="How to load a pack?">Pack kaise lagayein?</h3>
+      <ol>
+        <li data-hi="Meme pack wali ek file apne phone ya PC me rakho." data-en="Keep the one meme-pack file on your phone or PC.">Meme pack wali ek file apne phone ya PC me rakho.</li>
+        <li data-hi="Game kholo, 🎬 Meme Pack par tap karo." data-en="Open the game and tap 🎬 Meme Pack.">Game kholo, 🎬 Meme Pack par tap karo.</li>
+        <li data-hi="📦 Apna Meme Pack Lagao chuno aur file select karo." data-en="Choose 📦 Load Your Meme Pack and select the file.">📦 Apna Meme Pack Lagao chuno aur file select karo.</li>
+        <li data-hi="Bas! Ab game wale meme band, sirf file wale 100 meme bajenge — sahi meme, sahi jagah par." data-en="Done! The game's memes stop and only your file's 100 memes play — the right meme at the right moment.">Bas! Ab game wale meme band, sirf file wale 100 meme bajenge — sahi meme, sahi jagah par.</li>
+        <li data-hi="Purani awaaz chahiye to Reset dabao — game wale 100 meme wapas aa jayenge." data-en="Want the original sounds back? Tap Reset — the game's 100 memes return.">Purani awaaz chahiye to Reset dabao — game wale 100 meme wapas aa jayenge.</li>
+      </ol>
+      <p class="note" data-hi="Har meme 1–3 second ka hota hai aur ek level me ek hi baar bajta hai, taaki awaaz game ke hisaab se suit kare." data-en="Every meme is 1–3 seconds and plays only once per level, so each sound suits the moment.">Har meme 1–3 second ka hota hai aur ek level me ek hi baar bajta hai, taaki awaaz game ke hisaab se suit kare.</p>
+      <div class="pack-dl">
+        <button class="btn btn-soon" type="button" disabled data-hi="🎬 Meme Pack File Download — Jald Aa Raha Hai" data-en="🎬 Meme Pack File Download — Coming Soon">🎬 Meme Pack File Download — Jald Aa Raha Hai</button>
+      </div>
+      <p class="note"><b style="color:var(--teal)" data-hi="Saaf baat:" data-en="To be clear:">Saaf baat:</b> <span data-hi="Meme Pack Download ka button website par lag gaya hai, lekin pack file ka asal download hosting ke baad chalega. Hosting hote hi yahi button se pack file seedha download hogi." data-en="the Meme Pack Download button is on the website, but the actual pack file download will work after hosting. Once hosting is ready, the pack file will download straight from this button.">Meme Pack Download ka button website par lag gaya hai, lekin pack file ka asal download hosting ke baad chalega. Hosting hote hi yahi button se pack file seedha download hogi.</span></p>
+    </div>
+  </section>
+
+  <!-- ===== UPDATES ===== -->
+  <section id="updates">
+    <div class="sec-head">
+      <h2 data-hi="Naya kya aaya?" data-en="What's new?">Naya kya aaya?</h2>
+      <p data-hi="Game har baar behtar hota hai. Taaza badlaav yahan likhe jate hain." data-en="The game keeps getting better. The latest changes are listed here.">Game har baar behtar hota hai. Taaza badlaav yahan likhe jate hain.</p>
+    </div>
+    <div class="update">
+      <span class="ver" data-hi="Windows" data-en="Windows">Windows</span>
+      <div>
+        <h3 data-hi="Windows PC version aa gaya — website se download karo" data-en="The Windows PC version is here — download it from the website">Windows PC version aa gaya — website se download karo</h3>
+        <ul>
+          <li data-hi="Laptop/PC ke liye 224 MB ki ZIP file — unzip karke Shadow Hunter.exe chalao" data-en="A 224 MB ZIP file for laptop/PC — unzip it and run Shadow Hunter.exe">Laptop/PC ke liye 224 MB ki ZIP file — unzip karke Shadow Hunter.exe chalao</li>
+          <li data-hi="WASD / arrow key se hero, Space se vaar — poora 1000 level wala game" data-en="Hero with WASD / arrow keys, attack with Space — the full 1000-level game">WASD / arrow key se hero, Space se vaar — poora 1000 level wala game</li>
+          <li data-hi="PC par ad nahi aayega, aur Meme Pack file bhi lag jayegi" data-en="No ads on PC, and the Meme Pack file works there too">PC par ad nahi aayega, aur Meme Pack file bhi lag jayegi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="update">
+      <span class="ver">v6.6</span>
+      <div>
+        <h3 data-hi="Ad wala naya version aa gaya — download ke liye taiyaar" data-en="The new ad-supported version is here — ready to download">Ad wala naya version aa gaya — download ke liye taiyaar</h3>
+        <ul>
+          <li data-hi="Neeche chhota banner ad — game ke button nahi dhakega" data-en="A small banner ad at the bottom — it won't cover game buttons">Neeche chhota banner ad — game ke button nahi dhakega</li>
+          <li data-hi="Level jeetne ke baad kabhi-kabhi poora ad — har level par nahi" data-en="An occasional full ad after winning a level — not after every level">Level jeetne ke baad kabhi-kabhi poora ad — har level par nahi</li>
+          <li data-hi="Net na ho to game bina ad ke bhi poora chalega" data-en="No internet? The game still plays fully without ads">Net na ho to game bina ad ke bhi poora chalega</li>
+        </ul>
+      </div>
+    </div>
+    <div class="update">
+      <span class="ver">v6.5</span>
+      <div>
+        <h3 data-hi="Saaf screen, sahi awaaz" data-en="Cleaner screen, balanced sound">Saaf screen, sahi awaaz</h3>
+        <ul>
+          <li data-hi="Marne ke baad wala text aur neeche wala text hat gaya — awaaz waisi hi bajegi" data-en="On-screen text after a takedown removed — the meme voice still plays">Marne ke baad wala text aur neeche wala text hat gaya — awaaz waisi hi bajegi</li>
+          <li data-hi="Guard ka gola-gola ghoomna theek — ab smooth chalte hain" data-en="Guards no longer spin in circles — they move smoothly now">Guard ka gola-gola ghoomna theek — ab smooth chalte hain</li>
+          <li data-hi="Awaaz balance: coin halka, meme poori, background music theek" data-en="Sound balance: soft coin, full meme voice, gentle background music">Awaaz balance: coin halka, meme poori, background music theek</li>
+          <li data-hi="Tap wala movement pehle, finger-drag dusra — drag par sunehra arrow" data-en="Tap movement first, finger-drag second — with a golden arrow while dragging">Tap wala movement pehle, finger-drag dusra — drag par sunehra arrow</li>
+          <li data-hi="Meme pack lagane par sirf file wale meme bajte hain" data-en="With a meme pack loaded, only the file's memes play">Meme pack lagane par sirf file wale meme bajte hain</li>
+          <li data-hi="Pause me Home button — level beech me chhod kar ghar wapas" data-en="Home button in Pause — leave a level midway and go home">Pause me Home button — level beech me chhod kar ghar wapas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="update">
+      <span class="ver">v6.4</span>
+      <div>
+        <h3 data-hi="1000 level, 100 meme" data-en="1000 levels, 100 memes">1000 level, 100 meme</h3>
+        <ul>
+          <li data-hi="Kul 1000 level aur 100 meme awaaz game ke andar" data-en="1000 levels and 100 meme sounds built into the game">Kul 1000 level aur 100 meme awaaz game ke andar</li>
+          <li data-hi="PLAY dabate hi wahi level khulta hai jahan pahunche the" data-en="PLAY opens the exact level you reached">PLAY dabate hi wahi level khulta hai jahan pahunche the</li>
+          <li data-hi="Home screen par Settings — awaaz, music, graphics, movement, vibration" data-en="Settings on the home screen — voice, music, graphics, movement, vibration">Home screen par Settings — awaaz, music, graphics, movement, vibration</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq">
+    <div class="sec-head">
+      <h2 data-hi="Sawal-Jawab" data-en="Questions & Answers">Sawal-Jawab</h2>
+    </div>
+    <details>
+      <summary data-hi="Game download kaise karun?" data-en="How do I download the game?">Game download kaise karun?</summary>
+      <div class="ans" data-hi="Android phone hai to upar Download wale hisse se APK Download Karo button dabao, file kholo aur Install dabao. Phone agar “unknown app” ke liye Allow poochhe to Allow kar do — Play Store ke bahar se install karne par ye normal hai. Laptop/PC hai to Windows ZIP Download Karo button dabao, ZIP unzip karo aur Shadow Hunter.exe double-click karo." data-en="On an Android phone, tap the Download APK button in the Download section above, open the file and tap Install. If your phone asks to Allow “unknown apps”, allow it — this is normal outside the Play Store. On a laptop/PC, tap the Download Windows ZIP button, unzip the file and double-click Shadow Hunter.exe.">Android phone hai to upar Download wale hisse se APK Download Karo button dabao, file kholo aur Install dabao. Phone agar “unknown app” ke liye Allow poochhe to Allow kar do — Play Store ke bahar se install karne par ye normal hai. Laptop/PC hai to Windows ZIP Download Karo button dabao, ZIP unzip karo aur Shadow Hunter.exe double-click karo.</div>
+    </details>
+    <details>
+      <summary data-hi="Laptop / PC (Windows) par chalega kya?" data-en="Will it work on a laptop / PC (Windows)?">Laptop / PC (Windows) par chalega kya?</summary>
+      <div class="ans" data-hi="Haan! Upar Download wale hisse me Windows ZIP Download Karo button hai (224 MB). ZIP download karke unzip karo, phir Shadow Hunter.exe double-click karo. Agar “Windows protected your PC” aaye to More info → Run anyway dabao. WASD / arrow key se hero chalega, Space se vaar hoga. PC par ad nahi aayega." data-en="Yes! The Download section above has a Download Windows ZIP button (224 MB). Download the ZIP, unzip it, then double-click Shadow Hunter.exe. If “Windows protected your PC” appears, click More info → Run anyway. Move the hero with WASD / arrow keys and attack with Space. There are no ads on PC.">Haan! Upar Download wale hisse me Windows ZIP Download Karo button hai (224 MB). ZIP download karke unzip karo, phir Shadow Hunter.exe double-click karo. Agar “Windows protected your PC” aaye to More info → Run anyway dabao. WASD / arrow key se hero chalega, Space se vaar hoga. PC par ad nahi aayega.</div>
+    </details>
+    <details>
+      <summary data-hi="Meme Pack file kahan se download hogi?" data-en="Where will the Meme Pack file download from?">Meme Pack file kahan se download hogi?</summary>
+      <div class="ans" data-hi="Meme Pack file ka download button website par lag gaya hai — Download wale hisse me aur neeche Meme Pack wale hisse me dono jagah. Pack file ka asal download hosting ke baad chalega, phir yahi button se file lekar phone ya PC ke game me laga sakoge. Pack bilkul free hai, coin nahi lagega." data-en="The Meme Pack file download button is on the website — in both the Download section and the Meme Pack section below. The actual pack file download will work after hosting; then you can take the file from this button and load it in the game on phone or PC. The pack is completely free, no coins needed.">Meme Pack file ka download button website par lag gaya hai — Download wale hisse me aur neeche Meme Pack wale hisse me dono jagah. Pack file ka asal download hosting ke baad chalega, phir yahi button se file lekar phone ya PC ke game me laga sakoge. Pack bilkul free hai, coin nahi lagega.</div>
+    </details>
+    <details>
+      <summary data-hi="Kya ye game bilkul free hai?" data-en="Is the game completely free?">Kya ye game bilkul free hai?</summary>
+      <div class="ans" data-hi="Haan, bilkul free. Game ad se chalta hai — isiliye kabhi-kabhi ad dikhta hai. Meme pack bhi free hai, uske liye coin nahi lagta." data-en="Yes, completely free. The game runs on ads — that's why you sometimes see one. The meme pack is free too, no coins needed.">Haan, bilkul free. Game ad se chalta hai — isiliye kabhi-kabhi ad dikhta hai. Meme pack bhi free hai, uske liye coin nahi lagta.</div>
+    </details>
+    <details>
+      <summary data-hi="Khelne ke liye internet lagega kya?" data-en="Do I need internet to play?">Khelne ke liye internet lagega kya?</summary>
+      <div class="ans" data-hi="Download aur install ke baad game bina net ke bhi poora chalta hai. Sirf ad dikhane ke liye net chahiye hota hai." data-en="After downloading and installing, the game plays fully without internet. Internet is only needed to show ads.">Download aur install ke baad game bina net ke bhi poora chalta hai. Sirf ad dikhane ke liye net chahiye hota hai.</div>
+    </details>
+    <details>
+      <summary data-hi="Naya version install karne par progress bachega?" data-en="Will my progress survive a new version?">Naya version install karne par progress bachega?</summary>
+      <div class="ans" data-hi="Haan. Naya version purane par install ho jata hai aur tumhara level, coin aur dress sab safe rehte hain. PLAY dabate hi wahi level khulega jahan pahunche the." data-en="Yes. The new version installs over the old one and your level, coins and dresses stay safe. PLAY opens the exact level you reached.">Haan. Naya version purane par install ho jata hai aur tumhara level, coin aur dress sab safe rehte hain. PLAY dabate hi wahi level khulega jahan pahunche the.</div>
+    </details>
+    <details>
+      <summary data-hi="Meme pack kaise lagega?" data-en="How do I load a meme pack?">Meme pack kaise lagega?</summary>
+      <div class="ans" data-hi="Game me 🎬 Meme Pack → 📦 Apna Meme Pack Lagao se pack file select karo. Phir game wale meme band ho jayenge aur sirf file wale 100 meme bajenge. Reset dabane se game wale meme wapas aa jate hain. Pack file ka download website par hosting ke baad chalega." data-en="In the game, go to 🎬 Meme Pack → 📦 Load Your Meme Pack and select the pack file. Then only the file's 100 memes play. Tap Reset to bring back the game's memes. The pack file download on this website will work after hosting.">Game me 🎬 Meme Pack → 📦 Apna Meme Pack Lagao se pack file select karo. Phir game wale meme band ho jayenge aur sirf file wale 100 meme bajenge. Reset dabane se game wale meme wapas aa jate hain. Pack file ka download website par hosting ke baad chalega.</div>
+    </details>
+    <details>
+      <summary data-hi="Ad kyun aata hai?" data-en="Why are there ads?">Ad kyun aata hai?</summary>
+      <div class="ans" data-hi="Taaki game sabke liye free rahe. Neeche chhota ad rehta hai aur level jeetne ke baad kabhi-kabhi poora ad aata hai — har level par nahi, taaki khel me rukawat na pade." data-en="So the game stays free for everyone. A small ad sits at the bottom and a full ad appears only sometimes after winning a level — not every time, so your play isn't disturbed.">Taaki game sabke liye free rahe. Neeche chhota ad rehta hai aur level jeetne ke baad kabhi-kabhi poora ad aata hai — har level par nahi, taaki khel me rukawat na pade.</div>
+    </details>
+    <details>
+      <summary data-hi="iPhone par chalega kya?" data-en="Will it work on iPhone?">iPhone par chalega kya?</summary>
+      <div class="ans" data-hi="Abhi game Android phone (APK) aur Windows laptop/PC (ZIP) ke liye hai — dono download upar Download wale hisse me hain. iPhone app ka plan aage ka hai." data-en="Right now the game is for Android phones (APK) and Windows laptops/PCs (ZIP) — both downloads are in the Download section above. An iPhone app is a future plan.">Abhi game Android phone (APK) aur Windows laptop/PC (ZIP) ke liye hai — dono download upar Download wale hisse me hain. iPhone app ka plan aage ka hai.</div>
+    </details>
+  </section>
+
+  <!-- ===== PRIVACY ===== -->
+  <section id="privacy">
+    <div class="sec-head">
+      <h2>Privacy Policy</h2>
+      <p data-hi="Saaf baat, koi ghuma-phira ke nahi — game tumhara kya leta hai aur kya nahi." data-en="Plain and simple — what the game takes from you, and what it doesn't.">Saaf baat, koi ghuma-phira ke nahi — game tumhara kya leta hai aur kya nahi.</p>
+    </div>
+    <div class="legal">
+      <p class="date" data-hi="Aakhri badlaav: 14 December 2026" data-en="Last updated: 14 December 2026">Aakhri badlaav: 14 December 2026</p>
+      <h3 data-hi="Hum kya nahi lete" data-en="What we do not collect">Hum kya nahi lete</h3>
+      <p data-hi="Websetu Games ke game (Shadow Hunter) me koi account nahi banta. Hum tumhara naam, number, email, photo ya location nahi lete. Game khelne ke liye koi jaankari deni nahi padti." data-en="Websetu Games titles (Shadow Hunter) have no accounts. We do not collect your name, number, email, photos or location. You don't have to give any information to play.">Websetu Games ke game (Shadow Hunter) me koi account nahi banta. Hum tumhara naam, number, email, photo ya location nahi lete. Game khelne ke liye koi jaankari deni nahi padti.</p>
+      <h3 data-hi="Tumhare phone me kya save hota hai" data-en="What is saved on your phone">Tumhare phone me kya save hota hai</h3>
+      <p data-hi="Tumhara level, coin, dress, star aur Settings tumhare apne phone me hi save hote hain. Agar tum meme pack file lagate ho, wo bhi tumhare phone me hi rehti hai — humare paas nahi aati. Game delete karne par ye jaankari bhi phone se hat jati hai." data-en="Your level, coins, dresses, stars and Settings are saved only on your own phone. If you load a meme pack file, it also stays on your phone — it never comes to us. Deleting the game removes this information from the phone.">Tumhara level, coin, dress, star aur Settings tumhare apne phone me hi save hote hain. Agar tum meme pack file lagate ho, wo bhi tumhare phone me hi rehti hai — humare paas nahi aati. Game delete karne par ye jaankari bhi phone se hat jati hai.</p>
+      <h3 data-hi="Ad ke baare me" data-en="About ads">Ad ke baare me</h3>
+      <p data-hi="Game me Google AdMob ke ad aa sakte hain. Ad dikhane ke liye Google tumhare device ki kuch jaankari (jaise advertising ID aur device type) apne niyamon ke hisaab se istemal kar sakta hai. Ye jaankari Google ke paas jati hai, humare paas nahi. Tum apne phone ki Settings se ad personalization band kar sakte ho." data-en="The game may show ads from Google AdMob. To show ads, Google may use some device information (such as advertising ID and device type) under its own policies. This information goes to Google, not to us. You can turn off ad personalization in your phone's Settings.">Game me Google AdMob ke ad aa sakte hain. Ad dikhane ke liye Google tumhare device ki kuch jaankari (jaise advertising ID aur device type) apne niyamon ke hisaab se istemal kar sakta hai. Ye jaankari Google ke paas jati hai, humare paas nahi. Tum apne phone ki Settings se ad personalization band kar sakte ho.</p>
+      <h3 data-hi="Bachchon ke liye" data-en="For children">Bachchon ke liye</h3>
+      <p data-hi="Ye ek cartoon stealth game hai. Isme koi chat, koi online khiladi aur koi kharid-bikri nahi hai. Ad sab umar ke liye theek rakhne ki koshish ki jati hai." data-en="This is a cartoon stealth game. There is no chat, no online players and nothing to buy. We try to keep ads suitable for all ages.">Ye ek cartoon stealth game hai. Isme koi chat, koi online khiladi aur koi kharid-bikri nahi hai. Ad sab umar ke liye theek rakhne ki koshish ki jati hai.</p>
+      <h3 data-hi="Badlaav" data-en="Changes">Badlaav</h3>
+      <p data-hi="Agar is policy me badlaav hoga to nayi tareekh ke saath yahi page par likha jayega." data-en="If this policy changes, it will be written on this page with a new date.">Agar is policy me badlaav hoga to nayi tareekh ke saath yahi page par likha jayega.</p>
+    </div>
+
+    <div class="legal" style="margin-top:14px" id="terms">
+      <h3 style="margin-top:0" data-hi="Game ke Niyam (Terms)" data-en="Game Rules (Terms)">Game ke Niyam (Terms)</h3>
+      <p data-hi="Websetu Games ke game khelne ke liye free hain. Shadow Hunter samet har game ki tasveer, awaaz aur naam bina ijazat ke bechna ya apna batana mana hai. Meme pack me jo awaaz tum lagate ho, uski zimmedari tumhari hai — kisi aur ki awaaz ya gaana bina ijazat ke mat lagao. Game jaise hai waisa diya jata hai; hum use behtar banane ki poori koshish karte hain." data-en="Websetu Games titles are free to play. Selling any game's art, sounds or name, including Shadow Hunter's, or claiming them as your own, is not allowed without permission. Sounds you load in a meme pack are your responsibility — don't use someone else's voice or song without permission. The game is provided as it is; we do our best to keep improving it.">Websetu Games ke game khelne ke liye free hain. Shadow Hunter samet har game ki tasveer, awaaz aur naam bina ijazat ke bechna ya apna batana mana hai. Meme pack me jo awaaz tum lagate ho, uski zimmedari tumhari hai — kisi aur ki awaaz ya gaana bina ijazat ke mat lagao. Game jaise hai waisa diya jata hai; hum use behtar banane ki poori koshish karte hain.</p>
+    </div>
+  </section>
+
+  <!-- ===== ROADMAP A-Z ===== -->
+  <section id="roadmap">
+    <div class="sec-head">
+      <h2><span data-hi="Website ka" data-en="The Website">Website ka</span> <span class="gold">A to Z</span></h2>
+      <p data-hi="Kya-kya abhi website me hai, aur aage kya-kya jud sakta hai — poori list ek jagah." data-en="What the website already has, and what can be added next — the full list in one place.">Kya-kya abhi website me hai, aur aage kya-kya jud sakta hai — poori list ek jagah.</p>
+    </div>
+    <div class="road">
+      <div class="card">
+        <h3 data-hi="✓ Abhi website me hai" data-en="✓ Already on the website">✓ Abhi website me hai</h3>
+        <ul>
+          <li><span class="tick">✓</span> <span data-hi="Websetu Games naam — Hamare Game section, naye game judne ke liye taiyaar" data-en="Websetu Games name — Our Games section, ready for new games">Websetu Games naam — Hamare Game section, naye game judne ke liye taiyaar</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Home page — poster aur Download button" data-en="Home page — poster and Download button">Home page — poster aur Download button</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Game ki jaankari — 1000 level, 100 meme, boss, mission" data-en="About the game — 1000 levels, 100 memes, bosses, missions">Game ki jaankari — 1000 level, 100 meme, boss, mission</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Jagah (zone) gallery — haveli, jungle, barf wala adda" data-en="Places gallery — haveli, jungle, snowy hideout">Jagah (zone) gallery — haveli, jungle, barf wala adda</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Kaise khelein — 4 step wali guide" data-en="How to play — 4-step guide">Kaise khelein — 4 step wali guide</span></li>
+          <li><span class="tick">✓</span> <span data-hi="APK Download — website se seedha game download (v6.6, 98.31 MB), install ke step ke saath" data-en="APK Download — download the game straight from the website (v6.6, 98.31 MB), with install steps">APK Download — website se seedha game download (v6.6, 98.31 MB), install ke step ke saath</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Windows PC Download — laptop/PC ke liye 224 MB ZIP, chalane ke step ke saath" data-en="Windows PC Download — 224 MB ZIP for laptop/PC, with steps to run it">Windows PC Download — laptop/PC ke liye 224 MB ZIP, chalane ke step ke saath</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Meme Pack page — pack lagane ke step, download button ke saath" data-en="Meme Pack page — steps to load a pack, with the download button">Meme Pack page — pack lagane ke step, download button ke saath</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Update / News — naya version, kya badla" data-en="Updates / News — new versions and changes">Update / News — naya version, kya badla</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Sawal-Jawab (FAQ)" data-en="Questions & Answers (FAQ)">Sawal-Jawab (FAQ)</span></li>
+          <li><span class="tick">✓</span> Privacy Policy + <span data-hi="Game ke Niyam" data-en="Game Rules">Game ke Niyam</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Hindi + English dono bhasha" data-en="Hindi + English, both languages">Hindi + English dono bhasha</span></li>
+          <li><span class="tick">✓</span> <span data-hi="Phone par sahi dikhne wala design" data-en="Design that fits phones properly">Phone par sahi dikhne wala design</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-hi="+ Aage jud sakta hai" data-en="+ Can be added next">+ Aage jud sakta hai</h3>
+        <ul>
+          <li><span class="plus">+</span> <span data-hi="Apna domain (jaise websetugames.com)" data-en="Your own domain (like websetugames.com)">Apna domain (jaise websetugames.com)</span><small data-hi="Saal ka lagbhag ₹800–1,200. Bharosa aur Google search dono ke liye achha." data-en="About ₹800–1,200 a year. Good for trust and Google search.">Saal ka lagbhag ₹800–1,200. Bharosa aur Google search dono ke liye achha.</small></li>
+          <li><span class="plus">+</span> <span data-hi="Naye game" data-en="New games">Naye game</span><small data-hi="Har naya game Hamare Game section me apne card ke saath judega — naam wahi, Websetu Games." data-en="Every new game joins the Our Games section with its own card — same name, Websetu Games.">Har naya game Hamare Game section me apne card ke saath judega — naam wahi, Websetu Games.</small></li>
+          <li><span class="plus">+</span> <span data-hi="Meme Pack download button" data-en="Meme Pack download button">Meme Pack download button</span><small data-hi="Download button website par lag gaya hai — pack file ka asal download hosting ke baad chalega, phir player yahi se file lekar game me lagayega." data-en="The download button is on the website — the actual pack file download will work after hosting, then players take the file from here and load it in the game.">Download button website par lag gaya hai — pack file ka asal download hosting ke baad chalega, phir player yahi se file lekar game me lagayega.</small></li>
+          <li><span class="plus">+</span> app-ads.txt <span data-hi="file" data-en="file">file</span><small data-hi="Domain ke root par lagti hai — AdMob ko batati hai ki ad tumhare hi hain, ad sahi chalte hain." data-en="Sits at the domain root — tells AdMob the ads are yours, so ads run properly.">Domain ke root par lagti hai — AdMob ko batati hai ki ad tumhare hi hain, ad sahi chalte hain.</small></li>
+          <li><span class="plus">+</span> <span data-hi="Website par ad (AdSense)" data-en="Ads on the website (AdSense)">Website par ad (AdSense)</span><small data-hi="Website dekhne walo se bhi income — domain aur AdSense account lagega." data-en="Income from website visitors too — needs a domain and an AdSense account.">Website dekhne walo se bhi income — domain aur AdSense account lagega.</small></li>
+          <li><span class="plus">+</span> QR Code<small data-hi="Scan karo, seedha game download — poster aur reel ke liye kaam ka." data-en="Scan and download the game — handy for posters and reels.">Scan karo, seedha game download — poster aur reel ke liye kaam ka.</small></li>
+          <li><span class="plus">+</span> <span data-hi="Contact — email / WhatsApp" data-en="Contact — email / WhatsApp">Contact — email / WhatsApp</span><small data-hi="Player ki baat sunne ke liye. Email milte hi yahan jud jayega." data-en="So players can reach you. Added here as soon as the email is ready.">Player ki baat sunne ke liye. Email milte hi yahan jud jayega.</small></li>
+          <li><span class="plus">+</span> Instagram / YouTube <span data-hi="link" data-en="links">link</span><small data-hi="Reel dekhne wale seedha website par aakar game download karein." data-en="Reel viewers come straight to the website and download the game.">Reel dekhne wale seedha website par aakar game download karein.</small></li>
+          <li><span class="plus">+</span> <span data-hi="Download ginti aur player review" data-en="Download count and player reviews">Download ginti aur player review</span><small data-hi="Asli ginti aur asli review hi dikhayenge — banawati nahi." data-en="Only real counts and real reviews — never made up.">Asli ginti aur asli review hi dikhayenge — banawati nahi.</small></li>
+          <li><span class="plus">+</span> Google Search (SEO)<small data-hi="Websetu Games ya Shadow Hunter game download likhne par website mile — domain ke baad asar badhega." data-en="So searching Websetu Games or Shadow Hunter game download finds this site — stronger after a domain.">Websetu Games ya Shadow Hunter game download likhne par website mile — domain ke baad asar badhega.</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3 class="display" style="font-size:1.3rem">Websetu <span style="color:var(--gold)">Games</span></h3>
+        <p data-hi="Ek naam, saare game. Pehla game Shadow Hunter — Chhupa Bhai ka 1000 level wala meme stealth game. Aage ke game bhi yahi judenge!" data-en="One name, all our games. Our first game is Shadow Hunter — Chhupa Bhai's 1000-level meme stealth game. Future games will join here too!">Ek naam, saare game. Pehla game Shadow Hunter — Chhupa Bhai ka 1000 level wala meme stealth game. Aage ke game bhi yahi judenge!</p>
+        <a class="btn btn-play" style="min-height:48px;padding:11px 22px" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ Shadow Hunter Download Karo" data-en="⬇ Download Shadow Hunter">⬇ Shadow Hunter Download Karo</a>
+      </div>
+      <div>
+        <h3 data-hi="Website" data-en="Website">Website</h3>
+        <a href="#games" data-hi="Hamare Game" data-en="Our Games">Hamare Game</a>
+        <a href="#download" data-hi="⬇ Android APK Download" data-en="⬇ Download Android APK">⬇ Android APK Download</a>
+        <a href="#windows-download" data-hi="🪟 Windows PC Download" data-en="🪟 Download for Windows PC">🪟 Windows PC Download</a>
+        <a href="#pack" data-hi="🎬 Meme Pack File" data-en="🎬 Meme Pack File">🎬 Meme Pack File</a>
+        <a href="#game" data-hi="Shadow Hunter ke baare me" data-en="About Shadow Hunter">Shadow Hunter ke baare me</a>
+        <a href="#zones" data-hi="Jagah (Zone)" data-en="Places">Jagah (Zone)</a>
+        <a href="#how" data-hi="Kaise Khelein" data-en="How to Play">Kaise Khelein</a>
+        <a href="#pack" data-hi="Meme Pack" data-en="Meme Pack">Meme Pack</a>
+        <a href="#updates" data-hi="Update / News" data-en="Updates / News">Update / News</a>
+      </div>
+      <div>
+        <h3 data-hi="Madad" data-en="Help">Madad</h3>
+        <a href="#faq" data-hi="Sawal-Jawab" data-en="FAQ">Sawal-Jawab</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms" data-hi="Game ke Niyam" data-en="Game Rules">Game ke Niyam</a>
+        <a href="#roadmap" data-hi="Website A to Z" data-en="Website A to Z">Website A to Z</a>
+        <p data-hi="Sampark ka email jald yahan judega." data-en="A contact email will be added here soon.">Sampark ka email jald yahan judega.</p>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Websetu Games</span>
+      <span data-hi="Websetu Games · Shadow Hunter · 1000 Level · 100 Meme" data-en="Websetu Games · Shadow Hunter · 1000 Levels · 100 Memes">Websetu Games · Shadow Hunter · 1000 Level · 100 Meme</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* ---------- Language toggle ---------- */
+  var lang = "hi";
+  var btn = document.getElementById("langBtn");
+  function setLang(next){
+    lang = next;
+    document.documentElement.lang = next === "hi" ? "hi" : "en";
+    var nodes = document.querySelectorAll("[data-hi]");
+    for (var i = 0; i < nodes.length; i++){
+      var v = nodes[i].getAttribute(next === "hi" ? "data-hi" : "data-en");
+      if (v !== null) nodes[i].textContent = v;
+    }
+    btn.textContent = next === "hi" ? "English" : "हिंदी (Roman)";
+  }
+  btn.addEventListener("click", function(){ setLang(lang === "hi" ? "en" : "hi"); });
+
+})();
+</script>
+</body>
+</html>
