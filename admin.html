@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Websetu Games — Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d1a; --bg2:#0b1424; --card:#0e1930; --card2:#12203c; --line:#1e3357;
+  --text:#eef3ff; --muted:#a7b8d4; --gold:#ffc93c; --gold2:#ff9d2e; --dark:#231600;
+  --green:#4ade80; --red:#ff5d5d; --blue:#3896ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#14264a 0,transparent 60%),var(--bg);
+  color:var(--text);font-family:"Hind",system-ui,sans-serif;font-size:16px;line-height:1.5}
+h1,h2,h3,.display{font-family:"Baloo 2","Hind",sans-serif;line-height:1.15;margin:0}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;
+  color:var(--text);padding:10px 12px;font-family:inherit;font-size:1rem}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;margin:12px 0 5px;color:var(--muted);font-size:.92rem}
+a{color:#8fc4ff}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(7,13,26,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.2rem}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:var(--dark);display:grid;place-items:center;font-size:1.35rem;font-weight:800}
+.brand small{display:block;font-family:"Hind",sans-serif;font-weight:600;font-size:.78rem;color:var(--gold)}
+.spacer{flex:1}
+.btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:.98rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#3a1420;color:#ffb3b3;border:1px solid #6b2233}
+.btn.small{padding:7px 12px;font-size:.9rem;border-radius:9px}
+/* nav */
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px;max-width:980px;margin:0 auto}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:9px 16px;font-weight:700}
+nav button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--dark);border-color:transparent}
+main{max-width:980px;margin:0 auto;padding:16px 16px 70px}
+section{display:none}
+section.on{display:block}
+.note{background:#2a2007;border:1px solid #6b5310;color:#ffe1a1;border-radius:13px;padding:13px 15px;margin:14px 0;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font-family:"Baloo 2",sans-serif;font-size:2rem;color:var(--gold);line-height:1.1}
+.stat span{color:var(--muted);font-weight:600;font-size:.92rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row .spacer{flex:1}
+.tag{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.82rem;font-weight:700;background:#12315e;color:#8fc4ff}
+.tag.live{background:#0f3520;color:var(--green)}
+.tag.soon{background:#2a2007;color:var(--gold)}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.item:first-of-type{border-top:0}
+h2{font-size:1.55rem;margin-top:8px}
+h3{font-size:1.15rem}
+/* PIN screen */
+#pinScreen{position:fixed;inset:0;z-index:50;background:radial-gradient(800px 500px at 50% -10%,#14264a 0,transparent 60%),var(--bg);
+  display:grid;place-items:center;padding:20px}
+.pinbox{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;text-align:center}
+.pinbox .logo{margin:0 auto 12px;width:56px;height:56px;font-size:1.8rem;border-radius:15px}
+.pinbox input{text-align:center;font-size:1.6rem;letter-spacing:.5em;padding:12px}
+.err{color:var(--red);font-weight:700;min-height:1.4em;margin-top:10px}
+.ok{color:var(--green);font-weight:700}
+.hidden{display:none!important}
+footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<div id="pinScreen">
+  <div class="pinbox">
+    <div class="logo">W</div>
+    <h1 style="font-size:1.5rem">Websetu Games</h1>
+    <p class="muted" style="margin:4px 0 16px">Admin Panel · Sirf Malik Ke Liye</p>
+    <p id="pinTitle" style="font-weight:700;margin:0 0 10px">PIN Daalo</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    <div id="pinConfirmWrap" class="hidden">
+      <label for="pinConfirm">PIN Dobara Daalo (pakka karne ke liye)</label>
+      <input id="pinConfirm" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    </div>
+    <div class="err" id="pinErr"></div>
+    <button class="btn" id="pinBtn" style="width:100%">Kholo 🔓</button>
+    <p class="muted small" style="margin-top:14px">Ye link kisi ko mat do.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+<header>
+  <div class="brand"><div class="logo" id="logoText">W</div>
+    <div><span id="siteNameHead">Websetu Games</span><small>Admin Panel</small></div>
+  </div>
+  <div class="spacer"></div>
+  <a class="btn ghost small" style="text-decoration:none" href="https://rboy620039.github.io/websetu-games/" target="_blank" rel="noopener">🌐 Website Dekho</a>
+  <button class="btn ghost small" id="lockBtn">🔒 Band Karo</button>
+</header>
+
+<nav id="tabs">
+  <button data-tab="dashboard" class="on">🏠 Dashboard</button>
+  <button data-tab="games">🎮 Game Sambhalo</button>
+  <button data-tab="downloads">⬇ Download File</button>
+  <button data-tab="text">✏️ Website Text</button>
+  <button data-tab="updates">📰 Update / News</button>
+  <button data-tab="messages">💬 Message</button>
+  <button data-tab="settings">⚙️ Setting</button>
+</nav>
+
+<main>
+  <div class="note">📌 Badlav is panel me save hota hai. Website par lagane ke liye Muse ko bolo.<br>🔐 Ye link kisi ko mat do.</div>
+
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="on">
+    <h2>Dashboard</h2>
+    <div class="grid">
+      <div class="stat"><b id="statGames">–</b><span>Kul Game</span></div>
+      <div class="stat"><b id="statDownloads">–</b><span>Download File</span></div>
+      <div class="stat"><b style="font-size:1.25rem;padding-top:8px">abhi data nahi</b><span>Download Ginti</span></div>
+      <div class="stat"><b style="color:var(--green)">LIVE ✓</b><span>Website</span></div>
+    </div>
+    <div class="card">
+      <h3>Website</h3>
+      <p><a href="https://rboy620039.github.io/websetu-games/" target="_blank" rel="noopener">https://rboy620039.github.io/websetu-games/</a></p>
+      <p class="muted small">GitHub: <a href="https://github.com/rboy620039/websetu-games" target="_blank" rel="noopener">github.com/rboy620039/websetu-games</a></p>
+    </div>
+    <div class="card">
+      <h3>Backup — Data Surakshit Rakho</h3>
+      <p class="muted small">Panel ka data is phone/PC ke browser me save hota hai. Dusre phone me le jaana ho to pehle backup file download karo, phir wahan import karo.</p>
+      <div class="row">
+        <button class="btn small" id="exportBtn">⬇ Backup Download Karo</button>
+        <label class="btn ghost small" style="margin:0;display:inline-block">⬆ Backup Import Karo
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+        </label>
+        <span class="ok" id="backupMsg"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="tab-games">
+    <div class="row"><h2>Game Sambhalo</h2><div class="spacer"></div>
+      <button class="btn small" id="addGameBtn">➕ Naya Game Jodo</button></div>
+    <div class="card" id="gamesList"></div>
+    <div class="card hidden" id="gameForm">
+      <h3 id="gameFormTitle">Naya Game</h3>
+      <label>Game ka Naam</label><input id="gName">
+      <label>Jaankari (Hindi)</label><textarea id="gDescHi"></textarea>
+      <label>Jaankari (English)</label><textarea id="gDescEn"></textarea>
+      <label>Haal (Status)</label>
+      <select id="gStatus"><option value="live">Live — Download Chal Raha Hai</option>
+      <option value="soon">Jald Aa Raha Hai</option></select>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="gSave">💾 Save Karo</button>
+        <button class="btn ghost" id="gCancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="tab-downloads">
+    <h2>Download File</h2>
+    <p class="muted small">Link, version ya size badalna ho to Edit dabao. Asal file GitHub par chadhane ke liye Muse ko bolo.</p>
+    <div class="card" id="downloadsList"></div>
+    <div class="card hidden" id="dlForm">
+      <h3 id="dlFormTitle">Download Badlo</h3>
+      <label>Naam</label><input id="dName">
+      <label>Version</label><input id="dVersion" placeholder="v6.6">
+      <label>Size</label><input id="dSize" placeholder="98.31 MB">
+      <label>Download Link</label><input id="dLink" placeholder="https://...">
+      <label>Haal (Status)</label>
+      <select id="dStatus"><option value="live">Live — Download Chal Raha Hai</option>
+      <option value="soon">Jald Aa Raha Hai</option></select>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="dSave">💾 Save Karo</button>
+        <button class="btn ghost" id="dCancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEBSITE TEXT -->
+  <section id="tab-text">
+    <h2>Website Text</h2>
+    <div class="card">
+      <h3>Home Page Ki Line</h3>
+      <label>Upar Wali Line (Hindi)</label><input id="tTagHi">
+      <label>Upar Wali Line (English)</label><input id="tTagEn">
+      <label>Game Ki Jaankari (Hindi)</label><textarea id="tIntroHi"></textarea>
+      <label>Game Ki Jaankari (English)</label><textarea id="tIntroEn"></textarea>
+      <div class="row" style="margin-top:14px"><button class="btn" id="tSave">💾 Save Karo</button>
+      <span class="ok" id="tMsg"></span></div>
+    </div>
+    <div class="row"><h3 style="font-size:1.3rem">Sawal-Jawab (FAQ)</h3><div class="spacer"></div>
+      <button class="btn small" id="addFaqBtn">➕ Sawal Jodo</button></div>
+    <div class="card" id="faqList"></div>
+    <div class="card hidden" id="faqForm">
+      <h3 id="faqFormTitle">Sawal-Jawab</h3>
+      <label>Sawal (Hindi)</label><input id="fQHi">
+      <label>Sawal (English)</label><input id="fQEn">
+      <label>Jawab (Hindi)</label><textarea id="fAHi"></textarea>
+      <label>Jawab (English)</label><textarea id="fAEn"></textarea>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="fSave">💾 Save Karo</button>
+        <button class="btn ghost" id="fCancel">Cancel</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Privacy Policy aur Terms</h3>
+      <label>Privacy Policy</label><textarea id="tPrivacy" style="min-height:140px"></textarea>
+      <label>Terms</label><textarea id="tTerms" style="min-height:140px"></textarea>
+      <div class="row" style="margin-top:14px"><button class="btn" id="legalSave">💾 Save Karo</button>
+      <span class="ok" id="legalMsg"></span></div>
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="tab-updates">
+    <div class="row"><h2>Update / News</h2><div class="spacer"></div>
+      <button class="btn small" id="addUpdateBtn">➕ Update Jodo</button></div>
+    <div class="card" id="updatesList"></div>
+    <div class="card hidden" id="updateForm">
+      <h3 id="updateFormTitle">Update</h3>
+      <label>Tareekh (Date)</label><input id="uDate" type="date">
+      <label>Title (Hindi)</label><input id="uTitleHi">
+      <label>Title (English)</label><input id="uTitleEn">
+      <label>Baaki Baat (Hindi)</label><textarea id="uBodyHi"></textarea>
+      <label>Baaki Baat (English)</label><textarea id="uBodyEn"></textarea>
+      <div class="row" style="margin-top:16px">
+        <button class="btn" id="uSave">💾 Save Karo</button>
+        <button class="btn ghost" id="uCancel">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGES -->
+  <section id="tab-messages">
+    <h2>Message</h2>
+    <div class="card" style="text-align:center;padding:36px 18px">
+      <div style="font-size:2.4rem">💬</div>
+      <h3>Abhi koi message nahi</h3>
+      <p class="muted">Player ke message yahan tab aayenge jab website par message bhejne ka system judega. Abhi ye hissa khali hai — koi nakli message nahi dikhaya gaya hai.</p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings">
+    <h2>Setting</h2>
+    <div class="card">
+      <h3>Website Ki Pehchan</h3>
+      <label>Website Ka Naam</label><input id="sSiteName">
+      <label>Logo Wala Akshar</label><input id="sLogo" maxlength="2">
+      <label>app-ads.txt Line (AdMob ke liye)</label><input id="sAds">
+      <div class="row" style="margin-top:14px"><button class="btn" id="sSave">💾 Save Karo</button>
+      <span class="ok" id="sMsg"></span></div>
+    </div>
+    <div class="card">
+      <h3>PIN Badlo</h3>
+      <label>Purana PIN</label><input id="oldPin" type="password" inputmode="numeric" maxlength="4">
+      <label>Naya PIN (4 number)</label><input id="newPin" type="password" inputmode="numeric" maxlength="4">
+      <label>Naya PIN Dobara</label><input id="newPin2" type="password" inputmode="numeric" maxlength="4">
+      <div class="row" style="margin-top:14px"><button class="btn" id="pinChangeBtn">🔐 PIN Badal Do</button>
+      <span id="pinChangeMsg"></span></div>
+    </div>
+  </section>
+</main>
+<footer>Websetu Games Admin Panel · Badlav panel me save hota hai, website par lagane ke liye Muse ko bolo.</footer>
+</div>
+
+<script>
+"use strict";
+var LS_KEY = "websetuAdminDataV1";
+var PIN_KEY = "websetuAdminPinV1";
+var SESSION_KEY = "websetuAdminUnlocked";
+
+function seed(){
+  return {
+    games:[
+      {id:"g1",name:"Shadow Hunter",status:"live",
+       descHi:"1000 level, 100 meme awaaz, 100 jagah aur 10 bade boss. Guard ki roshni se bacho, Chhupa Bhai ko jeetao!",
+       descEn:"1000 levels, 100 meme voices, 100 places and 10 big bosses. Dodge the guard lights and help Chhupa Bhai win!"},
+      {id:"g2",name:"Agla Game",status:"soon",
+       descHi:"Agla game jald aa raha hai. Naya game bante hi yahi Websetu Games ke neeche judega.",
+       descEn:"The next game is coming soon. It will appear right here under Websetu Games."}
+    ],
+    downloads:[
+      {id:"d1",name:"Android APK",version:"v6.6",size:"98.31 MB",status:"live",
+       link:"https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk"},
+      {id:"d2",name:"Windows PC (ZIP)",version:"v6.6",size:"224 MB",status:"live",
+       link:"https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter-Windows.zip"},
+      {id:"d3",name:"Meme Pack File",version:"",size:"",status:"soon",link:""}
+    ],
+    text:{
+      tagHi:"Websetu Games ka Pehla Game · Bilkul Free",
+      tagEn:"The first Websetu Games game · Totally free",
+      introHi:"Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!",
+      introEn:"Chhupa Bhai — moustache, black glasses, black cap. Dodge the guard lights, slip past quietly, and win every level with meme voices!",
+      privacy:"", terms:""
+    },
+    faqs:[
+      {id:"f1",qHi:"Shadow Hunter me kya-kya hai?",qEn:"What is in Shadow Hunter?",
+       aHi:"1000 level, 100 meme awaaz, 100 jagah, 10 bade boss. Ek baar download karo, hamesha phone me khelo.",
+       aEn:"1000 levels, 100 meme voices, 100 places, 10 big bosses. Download once, play on your phone anytime."},
+      {id:"f2",qHi:"Game free hai kya?",qEn:"Is the game free?",
+       aHi:"Haan, bilkul free hai. Phone par ad aata hai, PC par ad nahi aayega.",
+       aEn:"Yes, totally free. Ads show on phone; no ads on PC."},
+      {id:"f3",qHi:"Purana version hai, naya install karu to progress jayega kya?",
+       qEn:"Will I lose progress if I install the new version?",
+       aHi:"Nahi. Naya version purane par install ho jayega — level, coin aur dress sab bache rahenge.",
+       aEn:"No. The new version installs over the old one — levels, coins and outfits stay safe."}
+    ],
+    updates:[
+      {id:"u1",date:"2026-12-14",titleHi:"Website Live Ho Gayi!",titleEn:"Website is live!",
+       bodyHi:"Websetu Games website live hai — Android APK aur Windows PC, dono download chal rahe hain.",
+       bodyEn:"The Websetu Games website is live — Android APK and Windows PC downloads are working."}
+    ],
+    settings:{siteName:"Websetu Games",logo:"W",
+      ads:"google.com, pub-3989435193618255, DIRECT, f08c47fec0942fa0"}
+  };
+}
+var data;
+try{ data = JSON.parse(localStorage.getItem(LS_KEY)) || seed(); }
+catch(e){ data = seed(); }
+if(!data.games) data = seed();
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+save();
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function uid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*999); }
+function tag(status){
+  return status==="live"
+    ? '<span class="tag live">● Live</span>'
+    : '<span class="tag soon">Jald Aa Raha Hai</span>';
+}
+
+/* ---------- PIN ---------- */
+function hashPin(pin){
+  var h = 5381, s = "websetu:" + pin;
+  for(var i=0;i<s.length;i++){ h = ((h<<5)+h+s.charCodeAt(i)) >>> 0; }
+  return "h" + h.toString(36);
+}
+var creatingPin = !localStorage.getItem(PIN_KEY);
+function showPin(){
+  creatingPin = !localStorage.getItem(PIN_KEY);
+  $("pinTitle").textContent = creatingPin ? "Pehli Baar Hai — Apna 4 Number Ka PIN Banao" : "PIN Daalo";
+  $("pinConfirmWrap").classList.toggle("hidden", !creatingPin);
+  $("pinBtn").textContent = creatingPin ? "PIN Banao ✓" : "Kholo 🔓";
+  $("pinErr").textContent = "";
+  $("pinInput").value = ""; $("pinConfirm").value = "";
+  $("pinScreen").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  setTimeout(function(){ $("pinInput").focus(); }, 50);
+}
+function unlock(){
+  sessionStorage.setItem(SESSION_KEY,"1");
+  $("pinScreen").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  renderAll();
+}
+$("pinBtn").addEventListener("click", function(){
+  var pin = $("pinInput").value.trim();
+  if(!/^\d{4}$/.test(pin)){ $("pinErr").textContent = "PIN 4 number ka hona chahiye."; return; }
+  if(creatingPin){
+    if(pin !== $("pinConfirm").value.trim()){
+      $("pinErr").textContent = "Dono PIN ek jaise nahi hain. Dobara daalo."; return;
+    }
+    localStorage.setItem(PIN_KEY, hashPin(pin));
+    unlock();
+  } else {
+    if(hashPin(pin) === localStorage.getItem(PIN_KEY)){ unlock(); }
+    else { $("pinErr").textContent = "PIN galat hai. Dobara koshish karo."; $("pinInput").value=""; }
+  }
+});
+["pinInput","pinConfirm"].forEach(function(id){
+  $(id).addEventListener("keydown", function(e){ if(e.key==="Enter") $("pinBtn").click(); });
+});
+$("lockBtn").addEventListener("click", function(){
+  sessionStorage.removeItem(SESSION_KEY); showPin();
+});
+
+/* ---------- Tabs ---------- */
+$("tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-tab]"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(function(x){ x.classList.toggle("on", x===b); });
+  document.querySelectorAll("main section").forEach(function(s){
+    s.classList.toggle("on", s.id === "tab-" + b.dataset.tab);
+  });
+  window.scrollTo(0,0);
+});
+
+/* ---------- Render ---------- */
+function renderAll(){
+  $("siteNameHead").textContent = data.settings.siteName || "Websetu Games";
+  $("logoText").textContent = data.settings.logo || "W";
+  $("statGames").textContent = data.games.length;
+  $("statDownloads").textContent = data.downloads.length;
+  renderGames(); renderDownloads(); renderText(); renderFaqs(); renderUpdates(); renderSettings();
+}
+function renderGames(){
+  $("gamesList").innerHTML = data.games.map(function(g){
+    return '<div class="item"><div class="row"><h3>'+esc(g.name)+'</h3>'+tag(g.status)+
+      '<div class="spacer"></div>'+
+      '<button class="btn ghost small" data-edit-game="'+g.id+'">✏️ Edit</button>'+
+      '<button class="btn danger small" data-del-game="'+g.id+'">Hatao</button></div>'+
+      '<p class="muted" style="margin:6px 0 0">'+esc(g.descHi)+'</p></div>';
+  }).join("") || '<p class="muted">Koi game nahi hai. Naya game jodo.</p>';
+}
+function renderDownloads(){
+  $("downloadsList").innerHTML = data.downloads.map(function(d){
+    var meta = [d.version, d.size].filter(Boolean).join(" · ");
+    var link = d.link
+      ? '<p class="small" style="margin:6px 0 0;word-break:break-all"><a href="'+esc(d.link)+'" target="_blank" rel="noopener">'+esc(d.link)+'</a></p>'
+      : '<p class="muted small" style="margin:6px 0 0">Abhi koi link nahi — Jald Aa Raha Hai</p>';
+    return '<div class="item"><div class="row"><h3>'+esc(d.name)+'</h3>'+tag(d.status)+
+      (meta?'<span class="tag">'+esc(meta)+'</span>':"")+
+      '<div class="spacer"></div>'+
+      '<button class="btn ghost small" data-edit-dl="'+d.id+'">✏️ Edit</button></div>'+link+'</div>';
+  }).join("");
+}
+function renderText(){
+  $("tTagHi").value = data.text.tagHi||""; $("tTagEn").value = data.text.tagEn||"";
+  $("tIntroHi").value = data.text.introHi||""; $("tIntroEn").value = data.text.introEn||"";
+  $("tPrivacy").value = data.text.privacy||""; $("tTerms").value = data.text.terms||"";
+}
+function renderFaqs(){
+  $("faqList").innerHTML = data.faqs.map(function(f){
+    return '<div class="item"><div class="row"><h3>'+esc(f.qHi)+'</h3><div class="spacer"></div>'+
+      '<button class="btn ghost small" data-edit-faq="'+f.id+'">✏️ Edit</button>'+
+      '<button class="btn danger small" data-del-faq="'+f.id+'">Hatao</button></div>'+
+      '<p class="muted" style="margin:6px 0 0">'+esc(f.aHi)+'</p></div>';
+  }).join("") || '<p class="muted">Koi sawal nahi hai.</p>';
+}
+function renderUpdates(){
+  var list = data.updates.slice().sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+  $("updatesList").innerHTML = list.map(function(u){
+    return '<div class="item"><div class="row"><h3>'+esc(u.titleHi)+'</h3>'+
+      '<span class="tag">'+esc(u.date)+'</span><div class="spacer"></div>'+
+      '<button class="btn ghost small" data-edit-update="'+u.id+'">✏️ Edit</button>'+
+      '<button class="btn danger small" data-del-update="'+u.id+'">Hatao</button></div>'+
+      '<p class="muted" style="margin:6px 0 0">'+esc(u.bodyHi)+'</p></div>';
+  }).join("") || '<p class="muted">Abhi koi update nahi hai.</p>';
+}
+function renderSettings(){
+  $("sSiteName").value = data.settings.siteName||"";
+  $("sLogo").value = data.settings.logo||"W";
+  $("sAds").value = data.settings.ads||"";
+}
+
+/* ---------- Games CRUD ---------- */
+var editGameId = null;
+function openGameForm(g){
+  editGameId = g ? g.id : null;
+  $("gameFormTitle").textContent = g ? "Game Badlo" : "Naya Game";
+  $("gName").value = g?g.name:""; $("gDescHi").value = g?g.descHi:"";
+  $("gDescEn").value = g?g.descEn:""; $("gStatus").value = g?g.status:"soon";
+  $("gameForm").classList.remove("hidden");
+  $("gameForm").scrollIntoView({behavior:"smooth"});
+}
+$("addGameBtn").addEventListener("click", function(){ openGameForm(null); });
+$("gCancel").addEventListener("click", function(){ $("gameForm").classList.add("hidden"); });
+$("gSave").addEventListener("click", function(){
+  var name = $("gName").value.trim();
+  if(!name){ alert("Game ka naam daalo."); return; }
+  var obj = {id: editGameId || uid("g"), name:name, descHi:$("gDescHi").value.trim(),
+             descEn:$("gDescEn").value.trim(), status:$("gStatus").value};
+  if(editGameId){ data.games = data.games.map(function(g){ return g.id===editGameId?obj:g; }); }
+  else { data.games.push(obj); }
+  save(); $("gameForm").classList.add("hidden"); renderAll();
+});
+
+/* ---------- Downloads edit ---------- */
+var editDlId = null;
+$("dCancel").addEventListener("click", function(){ $("dlForm").classList.add("hidden"); });
+$("dSave").addEventListener("click", function(){
+  var obj = {id:editDlId, name:$("dName").value.trim(), version:$("dVersion").value.trim(),
+             size:$("dSize").value.trim(), link:$("dLink").value.trim(), status:$("dStatus").value};
+  if(!obj.name){ alert("Naam daalo."); return; }
+  data.downloads = data.downloads.map(function(d){ return d.id===editDlId?obj:d; });
+  save(); $("dlForm").classList.add("hidden"); renderAll();
+});
+
+/* ---------- Text / legal ---------- */
+$("tSave").addEventListener("click", function(){
+  data.text.tagHi=$("tTagHi").value; data.text.tagEn=$("tTagEn").value;
+  data.text.introHi=$("tIntroHi").value; data.text.introEn=$("tIntroEn").value;
+  save(); $("tMsg").textContent="✓ Save ho gaya"; setTimeout(function(){$("tMsg").textContent="";},2500);
+});
+$("legalSave").addEventListener("click", function(){
+  data.text.privacy=$("tPrivacy").value; data.text.terms=$("tTerms").value;
+  save(); $("legalMsg").textContent="✓ Save ho gaya"; setTimeout(function(){$("legalMsg").textContent="";},2500);
+});
+
+/* ---------- FAQ CRUD ---------- */
+var editFaqId = null;
+function openFaqForm(f){
+  editFaqId = f ? f.id : null;
+  $("faqFormTitle").textContent = f ? "Sawal-Jawab Badlo" : "Naya Sawal-Jawab";
+  $("fQHi").value=f?f.qHi:""; $("fQEn").value=f?f.qEn:"";
+  $("fAHi").value=f?f.aHi:""; $("fAEn").value=f?f.aEn:"";
+  $("faqForm").classList.remove("hidden");
+  $("faqForm").scrollIntoView({behavior:"smooth"});
+}
+$("addFaqBtn").addEventListener("click", function(){ openFaqForm(null); });
+$("fCancel").addEventListener("click", function(){ $("faqForm").classList.add("hidden"); });
+$("fSave").addEventListener("click", function(){
+  if(!$("fQHi").value.trim()){ alert("Sawal daalo."); return; }
+  var obj={id:editFaqId||uid("f"),qHi:$("fQHi").value.trim(),qEn:$("fQEn").value.trim(),
+           aHi:$("fAHi").value.trim(),aEn:$("fAEn").value.trim()};
+  if(editFaqId){ data.faqs=data.faqs.map(function(f){return f.id===editFaqId?obj:f;}); }
+  else{ data.faqs.push(obj); }
+  save(); $("faqForm").classList.add("hidden"); renderAll();
+});
+
+/* ---------- Updates CRUD ---------- */
+var editUpdateId = null;
+function openUpdateForm(u){
+  editUpdateId = u ? u.id : null;
+  $("updateFormTitle").textContent = u ? "Update Badlo" : "Naya Update";
+  $("uDate").value = u?u.date:new Date().toISOString().slice(0,10);
+  $("uTitleHi").value=u?u.titleHi:""; $("uTitleEn").value=u?u.titleEn:"";
+  $("uBodyHi").value=u?u.bodyHi:""; $("uBodyEn").value=u?u.bodyEn:"";
+  $("updateForm").classList.remove("hidden");
+  $("updateForm").scrollIntoView({behavior:"smooth"});
+}
+$("addUpdateBtn").addEventListener("click", function(){ openUpdateForm(null); });
+$("uCancel").addEventListener("click", function(){ $("updateForm").classList.add("hidden"); });
+$("uSave").addEventListener("click", function(){
+  if(!$("uTitleHi").value.trim()){ alert("Title daalo."); return; }
+  var obj={id:editUpdateId||uid("u"),date:$("uDate").value,titleHi:$("uTitleHi").value.trim(),
+           titleEn:$("uTitleEn").value.trim(),bodyHi:$("uBodyHi").value.trim(),bodyEn:$("uBodyEn").value.trim()};
+  if(editUpdateId){ data.updates=data.updates.map(function(u){return u.id===editUpdateId?obj:u;}); }
+  else{ data.updates.push(obj); }
+  save(); $("updateForm").classList.add("hidden"); renderAll();
+});
+
+/* ---------- List buttons (edit/delete) ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target;
+  function find(list,id){ return list.filter(function(x){return x.id===id;})[0]; }
+  if(t.dataset.editGame){ openGameForm(find(data.games,t.dataset.editGame)); }
+  else if(t.dataset.delGame){
+    if(confirm("Ye game hata du?")){ data.games=data.games.filter(function(g){return g.id!==t.dataset.delGame;}); save(); renderAll(); }
+  }
+  else if(t.dataset.editDl){
+    var d=find(data.downloads,t.dataset.editDl); editDlId=d.id;
+    $("dlFormTitle").textContent="Download Badlo — "+d.name;
+    $("dName").value=d.name; $("dVersion").value=d.version||""; $("dSize").value=d.size||"";
+    $("dLink").value=d.link||""; $("dStatus").value=d.status;
+    $("dlForm").classList.remove("hidden"); $("dlForm").scrollIntoView({behavior:"smooth"});
+  }
+  else if(t.dataset.editFaq){ openFaqForm(find(data.faqs,t.dataset.editFaq)); }
+  else if(t.dataset.delFaq){
+    if(confirm("Ye sawal hata du?")){ data.faqs=data.faqs.filter(function(f){return f.id!==t.dataset.delFaq;}); save(); renderAll(); }
+  }
+  else if(t.dataset.editUpdate){ openUpdateForm(find(data.updates,t.dataset.editUpdate)); }
+  else if(t.dataset.delUpdate){
+    if(confirm("Ye update hata du?")){ data.updates=data.updates.filter(function(u){return u.id!==t.dataset.delUpdate;}); save(); renderAll(); }
+  }
+});
+
+/* ---------- Settings ---------- */
+$("sSave").addEventListener("click", function(){
+  data.settings.siteName=$("sSiteName").value.trim()||"Websetu Games";
+  data.settings.logo=$("sLogo").value.trim()||"W";
+  data.settings.ads=$("sAds").value.trim();
+  save(); renderAll();
+  $("sMsg").textContent="✓ Save ho gaya"; setTimeout(function(){$("sMsg").textContent="";},2500);
+});
+$("pinChangeBtn").addEventListener("click", function(){
+  var msg=$("pinChangeMsg");
+  if(hashPin($("oldPin").value.trim()) !== localStorage.getItem(PIN_KEY)){
+    msg.className="err"; msg.textContent="Purana PIN galat hai."; return;
+  }
+  var n=$("newPin").value.trim();
+  if(!/^\d{4}$/.test(n)){ msg.className="err"; msg.textContent="Naya PIN 4 number ka hona chahiye."; return; }
+  if(n !== $("newPin2").value.trim()){ msg.className="err"; msg.textContent="Dono naye PIN ek jaise nahi hain."; return; }
+  localStorage.setItem(PIN_KEY, hashPin(n));
+  $("oldPin").value=$("newPin").value=$("newPin2").value="";
+  msg.className="ok"; msg.textContent="✓ PIN badal gaya";
+});
+
+/* ---------- Backup export/import ---------- */
+$("exportBtn").addEventListener("click", function(){
+  var blob=new Blob([JSON.stringify({app:"websetu-admin",exportedAt:new Date().toISOString(),data:data},null,2)],
+                    {type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="websetu-admin-backup.json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },2000);
+  $("backupMsg").textContent="✓ Backup download ho gaya";
+});
+$("importFile").addEventListener("change", function(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var parsed=JSON.parse(reader.result);
+      var incoming=parsed.data||parsed;
+      if(!incoming.games||!incoming.downloads||!incoming.settings) throw new Error("bad");
+      if(!confirm("Backup wala data panel me lagau? Abhi wala data badal jayega.")) return;
+      data=incoming; save(); renderAll();
+      $("backupMsg").textContent="✓ Backup lag gaya";
+    }catch(err){ alert("Ye backup file sahi nahi hai."); }
+    e.target.value="";
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- Start ---------- */
+if(sessionStorage.getItem(SESSION_KEY)==="1" && localStorage.getItem(PIN_KEY)){ unlock(); }
+else{ showPin(); }
+</script>
+</body>
+</html>
