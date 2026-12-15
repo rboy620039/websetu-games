@@ -200,7 +200,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
   <!-- DOWNLOADS -->
   <section id="tab-downloads">
     <h2>Download File</h2>
-    <p class="muted small">Link, version ya size badalna ho to Edit dabao. Asal file GitHub par chadhane ke liye Muse ko bolo.</p>
+    <p class="muted small">Link, version ya size badalna ho to Edit dabao. Asal file neeche wale hisse se seedha upload hoti hai.</p>
     <div class="card" id="downloadsList"></div>
     <div class="card">
       <h3>📤 File Seedha Website Par Upload Karo</h3>
@@ -794,37 +794,90 @@ $("ghPull").addEventListener("click", async function(){
     m.textContent = "✓ Website wala taaza data panel me aa gaya.";
   }catch(e){ m.textContent = "Net band lagta hai. Internet check karo."; }
 });
-/* ---------- File upload to Release ---------- */
+/* ---------- File upload: chhoti file Contents API se, badi Release se ---------- */
+function fileToB64(f){
+  return f.arrayBuffer().then(function(buf){
+    var bytes=new Uint8Array(buf), bin="", CH=0x8000;
+    for(var i=0;i<bytes.length;i+=CH){
+      bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+CH));
+    }
+    return btoa(bin);
+  });
+}
 $("upBtn").addEventListener("click", async function(){
   var m = $("upMsg"), f = $("upFile").files[0], kind = $("upKind").value;
   if(!needToken(m)) return;
   if(!f){ m.textContent = "Pehle file chuno."; return; }
   if(f.size > 500*1024*1024){ m.textContent = "File bahut badi hai (500 MB se upar). Chhoti file do."; return; }
+  /* Sirf phone-test wali CID pack website par kabhi nahi jayegi */
+  if(/meme-pack-test/i.test(f.name)){
+    m.style.color="var(--red,#e5484d)";
+    m.textContent = "⛔ Ye phone-test wali file hai, website par nahi jayegi. Website ke liye Shadow-Hunter-Meme-Pack.json (female voice wali) chuno.";
+    return;
+  }
+  if(kind==="memePack" && !confirm("Ye meme pack website par SABKO download milega.\nCID / reel wali awaaz isme hai to Cancel dabao.\nPakka upload karu?")){
+    m.textContent = "Upload roka gaya."; return;
+  }
   m.style.color=""; m.textContent = "File chadha raha hu… page band mat karna.";
+  var stage = "shuruaat";
   try{
-    var relRes = await fetch("https://api.github.com/repos/"+GH_REPO+"/releases/tags/v6.6",
-                             {headers: ghHeaders()});
-    if(!relRes.ok){ m.textContent = ghErr(relRes.status, await relRes.text()); return; }
-    var rel = await relRes.json();
-    var old = (rel.assets||[]).filter(function(a){ return a.name===f.name; })[0];
-    if(old){
-      if(!confirm("GitHub par '"+f.name+"' naam ki file pehle se hai. Purani hata kar nayi dalu?")){
-        m.textContent = "Upload roka gaya. File ka naam badal kar dobara try karo."; return;
+    var link = null;
+    if(f.size <= 20*1024*1024){
+      /* Chhoti file (meme pack): api.github.com wala pakka rasta.
+         Release-upload wala host browser se aksar beech me ruk jata hai. */
+      stage = "file padhna";
+      var safeName = f.name.replace(/[^A-Za-z0-9._-]/g,"-");
+      var path = "downloads/"+safeName;
+      var url = "https://api.github.com/repos/"+GH_REPO+"/contents/"+path;
+      stage = "purani file check";
+      var sha = null;
+      var cur = await fetch(url, {headers: ghHeaders()});
+      if(cur.ok){
+        sha = (await cur.json()).sha;
+        if(!confirm("Website par '"+safeName+"' pehle se hai. Purani hata kar nayi dalu?")){
+          m.textContent = "Upload roka gaya. File ka naam badal kar dobara try karo."; return;
+        }
+      } else if(cur.status!==404){
+        m.textContent = ghErr(cur.status, await cur.text()); return;
       }
-      var del = await fetch("https://api.github.com/repos/"+GH_REPO+"/releases/assets/"+old.id,
-                            {method:"DELETE", headers: ghHeaders()});
-      if(!del.ok){ m.textContent = ghErr(del.status, await del.text()); return; }
+      stage = "file bhejna";
+      var body = {message:"Admin panel se file upload: "+safeName,
+                  content: await fileToB64(f)};
+      if(sha) body.sha = sha;
+      var res = await fetch(url, {method:"PUT",
+        headers: Object.assign({}, ghHeaders(), {"Content-Type":"application/json"}),
+        body: JSON.stringify(body)});
+      if(!res.ok){ m.textContent = ghErr(res.status, await res.text()); return; }
+      link = "https://rboy620039.github.io/websetu-games/"+path;
+    } else {
+      /* Badi file (APK/Windows): Release asset wala rasta */
+      stage = "release dhundhna";
+      var relRes = await fetch("https://api.github.com/repos/"+GH_REPO+"/releases/tags/v6.6",
+                               {headers: ghHeaders()});
+      if(!relRes.ok){ m.textContent = ghErr(relRes.status, await relRes.text()); return; }
+      var rel = await relRes.json();
+      var old = (rel.assets||[]).filter(function(a){ return a.name===f.name; })[0];
+      if(old){
+        if(!confirm("GitHub par '"+f.name+"' naam ki file pehle se hai. Purani hata kar nayi dalu?")){
+          m.textContent = "Upload roka gaya. File ka naam badal kar dobara try karo."; return;
+        }
+        stage = "purani file hatana";
+        var del = await fetch("https://api.github.com/repos/"+GH_REPO+"/releases/assets/"+old.id,
+                              {method:"DELETE", headers: ghHeaders()});
+        if(!del.ok){ m.textContent = ghErr(del.status, await del.text()); return; }
+      }
+      stage = "badi file bhejna";
+      var upUrl = "https://uploads.github.com/repos/"+GH_REPO+"/releases/"+rel.id+
+                  "/assets?name="+encodeURIComponent(f.name);
+      var up = await fetch(upUrl, {method:"POST",
+        headers: Object.assign({}, ghHeaders(),
+          {"Content-Type": f.type||"application/octet-stream"}),
+        body: f});
+      if(!up.ok){ m.textContent = ghErr(up.status, await up.text()); return; }
+      var asset = await up.json();
+      link = asset.browser_download_url ||
+        ("https://github.com/"+GH_REPO+"/releases/download/v6.6/"+encodeURIComponent(f.name));
     }
-    var upUrl = "https://uploads.github.com/repos/"+GH_REPO+"/releases/"+rel.id+
-                "/assets?name="+encodeURIComponent(f.name);
-    var up = await fetch(upUrl, {method:"POST",
-      headers: Object.assign({}, ghHeaders(),
-        {"Content-Type": f.type||"application/octet-stream"}),
-      body: f});
-    if(!up.ok){ m.textContent = ghErr(up.status, await up.text()); return; }
-    var asset = await up.json();
-    var link = asset.browser_download_url ||
-      ("https://github.com/"+GH_REPO+"/releases/download/v6.6/"+encodeURIComponent(f.name));
     var idx = DL_KEYS.indexOf(kind);
     if(data.downloads[idx]){
       data.downloads[idx].link = link;
@@ -835,9 +888,10 @@ $("upBtn").addEventListener("click", async function(){
     save(); renderDownloads();
     m.textContent = "✓ File chadh gayi. Ab website par laga raha hu…";
     var ok = await ghPublish(m);
-    if(ok) m.textContent = "✓ Ho gaya! File website par lag gayi, 1 minute me dikhegi.";
+    if(ok) m.textContent = "✓ Ho gaya! File website par lag gayi, 1-2 minute me download chalega.";
   }catch(e){
-    m.textContent = "Net band lagta hai ya file beech me ruk gayi. Internet check karke dobara try karo.";
+    m.style.color="var(--red,#e5484d)";
+    m.textContent = "Upload '"+stage+"' par ruka. Net check karke dobara try karo. Badi file ho to Muse ko bolo, wo chadha dega.";
   }
 });
 
