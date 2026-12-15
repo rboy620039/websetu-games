@@ -6,27 +6,28 @@
   },
   "homeLines": {
     "tagHi": "Websetu Games ka Pehla Game · Bilkul Free",
-    "tagEn": "The First Game from Websetu Games · Completely Free",
+    "tagEn": "The first Websetu Games game · Totally free",
     "hi": "Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!",
-    "en": "Chhupa Bhai — big moustache, black sunglasses, black cap. Dodge the guards' light, sneak past them, and win every level with funny meme sounds!"
+    "en": "Chhupa Bhai — moustache, black glasses, black cap. Dodge the guard lights, slip past quietly, and win every level with meme voices!"
   },
   "games": [
     {
       "id": "g1",
       "name": "Shadow Hunter",
+      "nameEn": "",
       "status": "live",
       "image": "assets/hero-poster.webp",
       "descHi": "1000 level, 100 meme awaaz, 100 jagah aur 10 bade boss. Guard ki roshni se bacho, Chhupa Bhai ko jeetao!",
-      "descEn": "1000 levels, 100 meme sounds, 100 places and 10 big bosses. Dodge the guards' light and get Chhupa Bhai through!"
+      "descEn": "1000 levels, 100 meme voices, 100 places and 10 big bosses. Dodge the guard lights and help Chhupa Bhai win!"
     },
     {
       "id": "g2",
-      "name": "Agla game jald aa raha hai",
-      "nameEn": "The next game is coming soon",
+      "name": "Agla Game",
+      "nameEn": "",
       "status": "soon",
       "image": "",
-      "descHi": "Naya game bante hi yahi Websetu Games ke neeche judega — ek hi naam yaad rakho, saare game yahi milenge.",
-      "descEn": "As soon as the next game is ready, it will join right here under Websetu Games — remember one name, find every game here."
+      "descHi": "Agla game jald aa raha hai. Naya game bante hi yahi Websetu Games ke neeche judega.",
+      "descEn": "The next game is coming soon. It will appear right here under Websetu Games."
     }
   ],
   "downloads": [
@@ -60,104 +61,35 @@
   ],
   "faqs": [
     {
-      "qHi": "Game download kaise karun?",
-      "qEn": "How do I download the game?",
-      "aHi": "Android phone hai to upar Download wale hisse se APK Download Karo button dabao, file kholo aur Install dabao. Phone agar “unknown app” ke liye Allow poochhe to Allow kar do — Play Store ke bahar se install karne par ye normal hai. Laptop/PC hai to Windows wale hisse se ek file download karo, ZIP unzip karke Shadow Hunter.exe double-click karo.",
-      "aEn": "On an Android phone, tap the Download APK button in the Download section above, open the file and tap Install. If your phone asks to Allow “unknown apps”, allow it — this is normal outside the Play Store. On a laptop/PC, download the one file from the Windows section, unzip the ZIP and double-click Shadow Hunter.exe."
+      "qHi": "Shadow Hunter me kya-kya hai?",
+      "qEn": "What is in Shadow Hunter?",
+      "aHi": "1000 level, 100 meme awaaz, 100 jagah, 10 bade boss. Ek baar download karo, hamesha phone me khelo.",
+      "aEn": "1000 levels, 100 meme voices, 100 places, 10 big bosses. Download once, play on your phone anytime."
     },
     {
-      "qHi": "Laptop / PC (Windows) par chalega kya?",
-      "qEn": "Will it work on a laptop / PC (Windows)?",
-      "aHi": "Haan! Upar Download wale hisse me Windows wala game ek file me hai (224 MB). File download karke ZIP unzip karo, phir Shadow Hunter.exe double-click karo. Agar “Windows protected your PC” aaye to More info → Run anyway dabao. WASD / arrow key se hero chalega, Space se vaar hoga. PC par ad nahi aayega.",
-      "aEn": "Yes! In the Download section above, the Windows game is in one file (224 MB). Download the file, unzip the ZIP, then double-click Shadow Hunter.exe. If “Windows protected your PC” appears, click More info → Run anyway. Move the hero with WASD / arrow keys and attack with Space. There are no ads on PC."
+      "qHi": "Game free hai kya?",
+      "qEn": "Is the game free?",
+      "aHi": "Haan, bilkul free hai. Phone par ad aata hai, PC par ad nahi aayega.",
+      "aEn": "Yes, totally free. Ads show on phone; no ads on PC."
     },
     {
-      "qHi": "Meme Pack file kahan se download hogi?",
-      "qEn": "Where will the Meme Pack file download from?",
-      "aHi": "Meme Pack file ka download button website par lag gaya hai — Download wale hisse me aur neeche Meme Pack wale hisse me dono jagah. Pack file ka asal download hosting ke baad chalega, phir yahi button se file lekar phone ya PC ke game me laga sakoge. Pack bilkul free hai, coin nahi lagega.",
-      "aEn": "The Meme Pack file download button is on the website — in both the Download section and the Meme Pack section below. The actual pack file download will work after hosting; then you can take the file from this button and load it in the game on phone or PC. The pack is completely free, no coins needed."
-    },
-    {
-      "qHi": "Kya ye game bilkul free hai?",
-      "qEn": "Is the game completely free?",
-      "aHi": "Haan, bilkul free. Game ad se chalta hai — isiliye kabhi-kabhi ad dikhta hai. Meme pack bhi free hai, uske liye coin nahi lagta.",
-      "aEn": "Yes, completely free. The game runs on ads — that's why you sometimes see one. The meme pack is free too, no coins needed."
-    },
-    {
-      "qHi": "Khelne ke liye internet lagega kya?",
-      "qEn": "Do I need internet to play?",
-      "aHi": "Download aur install ke baad game bina net ke bhi poora chalta hai. Sirf ad dikhane ke liye net chahiye hota hai.",
-      "aEn": "After downloading and installing, the game plays fully without internet. Internet is only needed to show ads."
-    },
-    {
-      "qHi": "Naya version install karne par progress bachega?",
-      "qEn": "Will my progress survive a new version?",
-      "aHi": "Haan. Naya version purane par install ho jata hai aur tumhara level, coin aur dress sab safe rehte hain. PLAY dabate hi wahi level khulega jahan pahunche the.",
-      "aEn": "Yes. The new version installs over the old one and your level, coins and dresses stay safe. PLAY opens the exact level you reached."
-    },
-    {
-      "qHi": "Meme pack kaise lagega?",
-      "qEn": "How do I load a meme pack?",
-      "aHi": "Game me 🎬 Meme Pack → 📦 Apna Meme Pack Lagao se pack file select karo. Phir game wale meme band ho jayenge aur sirf file wale 100 meme bajenge. Reset dabane se game wale meme wapas aa jate hain. Pack file ka download website par hosting ke baad chalega.",
-      "aEn": "In the game, go to 🎬 Meme Pack → 📦 Load Your Meme Pack and select the pack file. Then only the file's 100 memes play. Tap Reset to bring back the game's memes. The pack file download on this website will work after hosting."
-    },
-    {
-      "qHi": "Ad kyun aata hai?",
-      "qEn": "Why are there ads?",
-      "aHi": "Taaki game sabke liye free rahe. Neeche chhota ad rehta hai aur level jeetne ke baad kabhi-kabhi poora ad aata hai — har level par nahi, taaki khel me rukawat na pade.",
-      "aEn": "So the game stays free for everyone. A small ad sits at the bottom and a full ad appears only sometimes after winning a level — not every time, so your play isn't disturbed."
-    },
-    {
-      "qHi": "iPhone par chalega kya?",
-      "qEn": "Will it work on iPhone?",
-      "aHi": "Abhi game Android phone (APK) aur Windows laptop/PC (ek file me) ke liye hai — dono download upar Download wale hisse me hain. iPhone app ka plan aage ka hai.",
-      "aEn": "Right now the game is for Android phones (APK) and Windows laptops/PCs (in one file) — both downloads are in the Download section above. An iPhone app is a future plan."
+      "qHi": "Purana version hai, naya install karu to progress jayega kya?",
+      "qEn": "Will I lose progress if I install the new version?",
+      "aHi": "Nahi. Naya version purane par install ho jayega — level, coin aur dress sab bache rahenge.",
+      "aEn": "No. The new version installs over the old one — levels, coins and outfits stay safe."
     }
   ],
   "updates": [
     {
-      "date": "",
-      "ver": "Windows",
-      "verEn": "Windows",
-      "titleHi": "Windows PC version aa gaya — website se download karo",
-      "titleEn": "The Windows PC version is here — download it from the website",
-      "textHi": "Windows PC version aa gaya — website se download karo",
-      "textEn": "The Windows PC version is here — download it from the website",
-      "bodyHi": "Laptop/PC ke liye Windows wala game ek file me — unzip karo aur Shadow Hunter.exe chalao\nWASD / arrow key se hero, Space se vaar — poora 1000 level wala game\nPC par ad nahi aayega, aur Meme Pack file bhi lag jayegi",
-      "bodyEn": "The Windows game for laptop/PC in one file — unzip and run Shadow Hunter.exe\nHero with WASD / arrow keys, attack with Space — the full 1000-level game\nNo ads on PC, and the Meme Pack file works there too"
-    },
-    {
-      "date": "",
-      "ver": "v6.6",
-      "verEn": "v6.6",
-      "titleHi": "Ad wala naya version aa gaya — download ke liye taiyaar",
-      "titleEn": "The new ad-supported version is here — ready to download",
-      "textHi": "Ad wala naya version aa gaya — download ke liye taiyaar",
-      "textEn": "The new ad-supported version is here — ready to download",
-      "bodyHi": "Neeche chhota banner ad — game ke button nahi dhakega\nLevel jeetne ke baad kabhi-kabhi poora ad — har level par nahi\nNet na ho to game bina ad ke bhi poora chalega",
-      "bodyEn": "A small banner ad at the bottom — it won't cover game buttons\nAn occasional full ad after winning a level — not after every level\nNo internet? The game still plays fully without ads"
-    },
-    {
-      "date": "",
-      "ver": "v6.5",
-      "verEn": "v6.5",
-      "titleHi": "Saaf screen, sahi awaaz",
-      "titleEn": "Cleaner screen, balanced sound",
-      "textHi": "Saaf screen, sahi awaaz",
-      "textEn": "Cleaner screen, balanced sound",
-      "bodyHi": "Marne ke baad wala text aur neeche wala text hat gaya — awaaz waisi hi bajegi\nGuard ka gola-gola ghoomna theek — ab smooth chalte hain\nAwaaz balance: coin halka, meme poori, background music theek\nTap wala movement pehle, finger-drag dusra — drag par sunehra arrow\nMeme pack lagane par sirf file wale meme bajte hain\nPause me Home button — level beech me chhod kar ghar wapas",
-      "bodyEn": "On-screen text after a takedown removed — the meme voice still plays\nGuards no longer spin in circles — they move smoothly now\nSound balance: soft coin, full meme voice, gentle background music\nTap movement first, finger-drag second — with a golden arrow while dragging\nWith a meme pack loaded, only the file's memes play\nHome button in Pause — leave a level midway and go home"
-    },
-    {
-      "date": "",
-      "ver": "v6.4",
-      "verEn": "v6.4",
-      "titleHi": "1000 level, 100 meme",
-      "titleEn": "1000 levels, 100 memes",
-      "textHi": "1000 level, 100 meme",
-      "textEn": "1000 levels, 100 memes",
-      "bodyHi": "Kul 1000 level aur 100 meme awaaz game ke andar\nPLAY dabate hi wahi level khulta hai jahan pahunche the\nHome screen par Settings — awaaz, music, graphics, movement, vibration",
-      "bodyEn": "1000 levels and 100 meme sounds built into the game\nPLAY opens the exact level you reached\nSettings on the home screen — voice, music, graphics, movement, vibration"
+      "date": "2026-12-14",
+      "ver": "",
+      "verEn": "",
+      "titleHi": "Website Live Ho Gayi!",
+      "titleEn": "Website is live!",
+      "textHi": "Website Live Ho Gayi!",
+      "textEn": "Website is live!",
+      "bodyHi": "Websetu Games website live hai — Android APK aur Windows PC, dono download chal rahe hain.",
+      "bodyEn": "The Websetu Games website is live — Android APK and Windows PC downloads are working."
     }
   ]
 }
