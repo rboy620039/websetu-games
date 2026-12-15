@@ -115,7 +115,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 </nav>
 
 <main>
-  <div class="note">📌 Badlav is panel me save hota hai. Website par lagane ke liye Muse ko bolo.<br>🔐 Ye link kisi ko mat do.</div>
+  <div class="note">🚀 Badlav karke Dashboard me <b>Website Par Lagao (Publish)</b> dabao — website apne aap badal jayegi.<br>🔐 Ye link aur apni GitHub chabi (token) kisi ko mat do.</div>
 
   <!-- DASHBOARD -->
   <section id="tab-dashboard" class="on">
@@ -141,6 +141,39 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
         </label>
         <span class="ok" id="backupMsg"></span>
       </div>
+    </div>
+
+    <div class="card" id="ghCard">
+      <h3>🚀 Website Par Lagao (Direct System)</h3>
+      <p class="muted small">Panel me badlav karo, phir Publish dabao — website par apne aap lag jayega (1 minute lag sakta hai). Iske liye ek baar apni GitHub chabi (token) yahan dalni hai.</p>
+      <label>GitHub Chabi (Token) — sirf ek baar</label>
+      <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off">
+      <p class="muted small">🔐 Chabi sirf is phone/PC ke browser me rehti hai. Website ya kisi aur ko nahi jaati. Kisi ko mat do, chat me bhi mat bhejo.</p>
+      <div class="row">
+        <button class="btn small" id="ghSaveToken">Chabi Save Karo</button>
+        <button class="btn ghost small" id="ghRemoveToken">Chabi Hatao</button>
+        <span class="ok" id="ghTokenMsg"></span>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="ghPublish" style="flex:1">🚀 Website Par Lagao (Publish)</button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn ghost small" id="ghPull">⬇ Website Se Taaza Data Lao</button>
+        <span class="small" id="ghMsg"></span>
+      </div>
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-weight:700">Chabi (Token) kaise banau? Step dekho</summary>
+        <ol class="small" style="line-height:1.9;padding-left:20px">
+          <li>PC/phone par <b>github.com</b> kholo, apne account (rboy620039) se login karo.</li>
+          <li>Upar right me apni photo → <b>Settings</b>.</li>
+          <li>Neeche left me <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b>.</li>
+          <li><b>Generate new token</b> dabao. Naam likho: <b>Websetu Admin</b>.</li>
+          <li><b>Repository access</b> me <b>Only select repositories</b> chuno aur sirf <b>websetu-games</b> select karo.</li>
+          <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b> ko <b>Read and write</b> karo. (Release file upload ke liye bhi yahi chahiye.)</li>
+          <li>Neeche <b>Generate token</b> dabao, chabi copy karo aur upar wale dabbe me paste karke <b>Chabi Save Karo</b> dabao.</li>
+          <li>Chabi sirf ek baar dikhti hai — yahan paste karne ke baad kahin aur mat bhejo.</li>
+        </ol>
+      </details>
     </div>
   </section>
 
@@ -169,6 +202,23 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
     <h2>Download File</h2>
     <p class="muted small">Link, version ya size badalna ho to Edit dabao. Asal file GitHub par chadhane ke liye Muse ko bolo.</p>
     <div class="card" id="downloadsList"></div>
+    <div class="card">
+      <h3>📤 File Seedha Website Par Upload Karo</h3>
+      <p class="muted small">Meme Pack / APK / Windows file yahan se chuno — file GitHub par chadh jayegi, download link apne aap ban jayega aur website par lag jayega. Badi file me time lagega, page band mat karna.</p>
+      <label>Kaunsi file hai?</label>
+      <select id="upKind">
+        <option value="memePack">🎬 Meme Pack File</option>
+        <option value="apk">📱 Android APK</option>
+        <option value="windows">🪟 Windows ZIP</option>
+      </select>
+      <label>File Chuno</label>
+      <input type="file" id="upFile">
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="upBtn">📤 Upload Karo + Website Par Lagao</button>
+        <span class="small" id="upMsg"></span>
+      </div>
+    </div>
+
     <div class="card hidden" id="dlForm">
       <h3 id="dlFormTitle">Download Badlo</h3>
       <label>Naam</label><input id="dName">
@@ -618,6 +668,179 @@ $("importFile").addEventListener("change", function(e){
 /* ---------- Start ---------- */
 if(sessionStorage.getItem(SESSION_KEY)==="1" && localStorage.getItem(PIN_KEY)){ unlock(); }
 else{ showPin(); }
+
+/* ---------- Direct system: GitHub Publish ---------- */
+var GH_REPO = "rboy620039/websetu-games";
+var GH_TOKEN_KEY = "websetuAdminGhTokenV1";
+function ghToken(){ return localStorage.getItem(GH_TOKEN_KEY) || ""; }
+function ghHeaders(){
+  return {"Authorization":"Bearer "+ghToken(),
+          "Accept":"application/vnd.github+json",
+          "X-GitHub-Api-Version":"2022-11-28"};
+}
+function ghErr(status, body){
+  if(status===401||status===403) return "Chabi (token) galat hai ya usme permission nahi hai. Token wale step dobara check karo.";
+  if(status===404) return "GitHub par cheez nahi mili. Token me sirf websetu-games repo chuna hai kya, check karo.";
+  if(status===409||status===422) return "GitHub par file badal gayi hai. Pehle 'Website Se Taaza Data Lao' dabao, phir Publish karo.";
+  return "GitHub ne mana kiya ("+status+"). "+String(body||"").slice(0,140);
+}
+function b64utf8(str){
+  var bytes = new TextEncoder().encode(str), bin = "";
+  bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+function unb64utf8(b64){
+  var bin = atob(String(b64).replace(/\s/g,"")), bytes = new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+var DL_KEYS = ["apk","windows","memePack"];
+function toSiteData(){
+  return {
+    version: 1,
+    settings: {siteName: data.settings.siteName||"Websetu Games",
+               logoText: data.settings.logo||"W"},
+    homeLines: {tagHi:data.text.tagHi, tagEn:data.text.tagEn,
+                hi:data.text.introHi, en:data.text.introEn},
+    games: data.games.map(function(g){
+      return {id:g.id,name:g.name,nameEn:g.nameEn||"",status:g.status,
+              image:g.image||(g.id==="g1"?"assets/hero-poster.webp":""),
+              descHi:g.descHi,descEn:g.descEn};}),
+    downloads: data.downloads.map(function(d,i){
+      return {key:d.key||DL_KEYS[i]||d.id,id:d.id,name:d.name,version:d.version||"",
+              size:d.size||"",status:d.status,link:d.link||""};}),
+    faqs: data.faqs.map(function(f){
+      return {qHi:f.qHi,qEn:f.qEn,aHi:f.aHi,aEn:f.aEn};}),
+    updates: data.updates.map(function(u){
+      return {date:u.date||"",ver:u.ver||"",verEn:u.verEn||u.ver||"",
+              titleHi:u.titleHi||"",titleEn:u.titleEn||"",
+              textHi:u.titleHi||"",textEn:u.titleEn||"",
+              bodyHi:u.bodyHi||"",bodyEn:u.bodyEn||""};})
+  };
+}
+function fromSiteData(sd){
+  if(sd.settings){ data.settings.siteName = sd.settings.siteName||data.settings.siteName;
+                   data.settings.logo = sd.settings.logoText||data.settings.logo; }
+  if(sd.homeLines){ data.text.tagHi = sd.homeLines.tagHi||data.text.tagHi;
+                    data.text.tagEn = sd.homeLines.tagEn||data.text.tagEn;
+                    data.text.introHi = sd.homeLines.hi||data.text.introHi;
+                    data.text.introEn = sd.homeLines.en||data.text.introEn; }
+  if(sd.games&&sd.games.length) data.games = sd.games.map(function(g,i){
+    return {id:g.id||("g"+(i+1)),name:g.name,nameEn:g.nameEn||"",status:g.status||"soon",
+            image:g.image||"",descHi:g.descHi||"",descEn:g.descEn||""};});
+  if(sd.downloads&&sd.downloads.length) data.downloads = sd.downloads.map(function(d,i){
+    return {id:d.id||("d"+(i+1)),key:d.key||DL_KEYS[i],name:d.name,version:d.version||"",
+            size:d.size||"",status:d.status||"soon",link:d.link||""};});
+  if(sd.faqs&&sd.faqs.length) data.faqs = sd.faqs.map(function(f,i){
+    return {id:"f"+(i+1),qHi:f.qHi,qEn:f.qEn,aHi:f.aHi,aEn:f.aEn};});
+  if(sd.updates&&sd.updates.length) data.updates = sd.updates.map(function(u,i){
+    return {id:"u"+(i+1),date:u.date||"",ver:u.ver||"",verEn:u.verEn||"",
+            titleHi:u.titleHi||u.textHi||"",titleEn:u.titleEn||u.textEn||"",
+            bodyHi:u.bodyHi||"",bodyEn:u.bodyEn||""};});
+  save(); renderAll();
+}
+function needToken(msgEl){
+  if(ghToken()) return true;
+  msgEl.textContent = "Pehle upar GitHub chabi (token) dalo. Step neeche diye hain.";
+  msgEl.style.color = "var(--red,#e5484d)";
+  return false;
+}
+async function ghPublish(msgEl){
+  if(!needToken(msgEl)) return false;
+  msgEl.style.color = ""; msgEl.textContent = "Website par laga raha hu…";
+  try{
+    var url = "https://api.github.com/repos/"+GH_REPO+"/contents/site-data.json";
+    var sha = null;
+    var cur = await fetch(url, {headers: ghHeaders()});
+    if(cur.ok){ sha = (await cur.json()).sha; }
+    else if(cur.status!==404){ msgEl.textContent = ghErr(cur.status, await cur.text()); return false; }
+    var body = {message:"Admin panel se website update",
+                content:b64utf8(JSON.stringify(toSiteData(),null,2)+"\n")};
+    if(sha) body.sha = sha;
+    var res = await fetch(url, {method:"PUT", headers:ghHeaders(), body:JSON.stringify(body)});
+    if(!res.ok){ msgEl.textContent = ghErr(res.status, await res.text()); return false; }
+    msgEl.style.color = "var(--green)";
+    msgEl.textContent = "✓ Ho gaya! Website 1 minute me badal jayegi.";
+    return true;
+  }catch(e){
+    msgEl.textContent = "Net band lagta hai. Internet check karke dobara Publish dabao.";
+    return false;
+  }
+}
+$("ghSaveToken").addEventListener("click", function(){
+  var t = $("ghToken").value.trim();
+  if(!t){ $("ghTokenMsg").textContent = "Pehle chabi paste karo."; return; }
+  localStorage.setItem(GH_TOKEN_KEY, t);
+  $("ghToken").value = "";
+  $("ghTokenMsg").textContent = "✓ Chabi save ho gayi, sirf is browser me.";
+});
+$("ghRemoveToken").addEventListener("click", function(){
+  localStorage.removeItem(GH_TOKEN_KEY);
+  $("ghTokenMsg").textContent = "Chabi hata di.";
+});
+if(ghToken()) $("ghTokenMsg").textContent = "✓ Chabi pehle se save hai.";
+$("ghPublish").addEventListener("click", function(){ ghPublish($("ghMsg")); });
+$("ghPull").addEventListener("click", async function(){
+  var m = $("ghMsg");
+  if(!needToken(m)) return;
+  m.style.color=""; m.textContent = "Website se taaza data la raha hu…";
+  try{
+    var res = await fetch("https://api.github.com/repos/"+GH_REPO+"/contents/site-data.json",
+                          {headers: ghHeaders()});
+    if(!res.ok){ m.textContent = ghErr(res.status, await res.text()); return; }
+    var j = await res.json();
+    fromSiteData(JSON.parse(unb64utf8(j.content)));
+    m.style.color = "var(--green)";
+    m.textContent = "✓ Website wala taaza data panel me aa gaya.";
+  }catch(e){ m.textContent = "Net band lagta hai. Internet check karo."; }
+});
+/* ---------- File upload to Release ---------- */
+$("upBtn").addEventListener("click", async function(){
+  var m = $("upMsg"), f = $("upFile").files[0], kind = $("upKind").value;
+  if(!needToken(m)) return;
+  if(!f){ m.textContent = "Pehle file chuno."; return; }
+  if(f.size > 500*1024*1024){ m.textContent = "File bahut badi hai (500 MB se upar). Chhoti file do."; return; }
+  m.style.color=""; m.textContent = "File chadha raha hu… page band mat karna.";
+  try{
+    var relRes = await fetch("https://api.github.com/repos/"+GH_REPO+"/releases/tags/v6.6",
+                             {headers: ghHeaders()});
+    if(!relRes.ok){ m.textContent = ghErr(relRes.status, await relRes.text()); return; }
+    var rel = await relRes.json();
+    var old = (rel.assets||[]).filter(function(a){ return a.name===f.name; })[0];
+    if(old){
+      if(!confirm("GitHub par '"+f.name+"' naam ki file pehle se hai. Purani hata kar nayi dalu?")){
+        m.textContent = "Upload roka gaya. File ka naam badal kar dobara try karo."; return;
+      }
+      var del = await fetch("https://api.github.com/repos/"+GH_REPO+"/releases/assets/"+old.id,
+                            {method:"DELETE", headers: ghHeaders()});
+      if(!del.ok){ m.textContent = ghErr(del.status, await del.text()); return; }
+    }
+    var upUrl = "https://uploads.github.com/repos/"+GH_REPO+"/releases/"+rel.id+
+                "/assets?name="+encodeURIComponent(f.name);
+    var up = await fetch(upUrl, {method:"POST",
+      headers: Object.assign({}, ghHeaders(),
+        {"Content-Type": f.type||"application/octet-stream"}),
+      body: f});
+    if(!up.ok){ m.textContent = ghErr(up.status, await up.text()); return; }
+    var asset = await up.json();
+    var link = asset.browser_download_url ||
+      ("https://github.com/"+GH_REPO+"/releases/download/v6.6/"+encodeURIComponent(f.name));
+    var idx = DL_KEYS.indexOf(kind);
+    if(data.downloads[idx]){
+      data.downloads[idx].link = link;
+      data.downloads[idx].status = "live";
+      data.downloads[idx].size = (f.size/1048576).toFixed(2).replace(/\.00$/,"")+" MB";
+      data.downloads[idx].key = kind;
+    }
+    save(); renderDownloads();
+    m.textContent = "✓ File chadh gayi. Ab website par laga raha hu…";
+    var ok = await ghPublish(m);
+    if(ok) m.textContent = "✓ Ho gaya! File website par lag gayi, 1 minute me dikhegi.";
+  }catch(e){
+    m.textContent = "Net band lagta hai ya file beech me ruk gayi. Internet check karke dobara try karo.";
+  }
+});
+
 </script>
 </body>
 </html>

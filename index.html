@@ -244,9 +244,9 @@
   <div class="hero-shade"></div>
   <div class="hero-text">
     <div class="wrap">
-      <span class="hero-tag" data-hi="Websetu Games ka Pehla Game · Bilkul Free" data-en="The First Game from Websetu Games · Completely Free">Websetu Games ka Pehla Game · Bilkul Free</span>
+      <span class="hero-tag" id="dynTag" data-hi="Websetu Games ka Pehla Game · Bilkul Free" data-en="The First Game from Websetu Games · Completely Free">Websetu Games ka Pehla Game · Bilkul Free</span>
       <h1>SHADOW <span class="gold">HUNTER</span></h1>
-      <p class="hero-sub" data-hi="Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!" data-en="Chhupa Bhai — big moustache, black sunglasses, black cap. Dodge the guards' light, sneak past them, and win every level with funny meme sounds!">Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!</p>
+      <p class="hero-sub" id="dynIntro" data-hi="Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!" data-en="Chhupa Bhai — big moustache, black sunglasses, black cap. Dodge the guards' light, sneak past them, and win every level with funny meme sounds!">Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!</p>
       <div class="cta-row">
         <a class="btn btn-play btn-download" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ Android APK Download" data-en="⬇ Download Android APK">⬇ Android APK Download</a>
         <a class="btn btn-windows" href="#windows-download" data-hi="🪟 Windows PC Download" data-en="🪟 Download for Windows PC">🪟 Windows PC Download</a>
@@ -271,7 +271,7 @@
       <h2><span data-hi="Websetu Games ke" data-en="Games from">Websetu Games ke</span> <span class="gold" data-hi="game" data-en="Websetu Games">game</span></h2>
       <p data-hi="Ek naam, saare game. Pehla game taiyaar hai — aage jo bhi naya game banega, wo yahi isi naam ke neeche judega." data-en="One name, all our games. The first game is ready — every new game we make will join here under the same name.">Ek naam, saare game. Pehla game taiyaar hai — aage jo bhi naya game banega, wo yahi isi naam ke neeche judega.</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-2" id="dynGames">
       <div class="game-card">
         <img src="assets/hero-poster.webp" alt="Shadow Hunter — Chhupa Bhai godown me dibbon ke peeche chhupa hai, guard mashaal ki roshni se dhoondh rahe hain" loading="lazy" />
         <div class="game-body">
@@ -308,8 +308,8 @@
         <h3>Shadow Hunter — Android APK</h3>
         <p data-hi="1000 level, 100 meme awaaz, 100 jagah, 10 bade boss. Ek baar download karo, hamesha phone me khelo." data-en="1000 levels, 100 meme sounds, 100 places, 10 big bosses. Download once, play on your phone anytime.">1000 level, 100 meme awaaz, 100 jagah, 10 bade boss. Ek baar download karo, hamesha phone me khelo.</p>
         <div class="dl-meta">
-          <span><b>v6.6</b> <span data-hi="Naya Version" data-en="Latest Version">Naya Version</span></span>
-          <span><b>98.31 MB</b> <span data-hi="Size" data-en="Size">Size</span></span>
+          <span><b id="dynApkVer">v6.6</b> <span data-hi="Naya Version" data-en="Latest Version">Naya Version</span></span>
+          <span><b id="dynApkSize">98.31 MB</b> <span data-hi="Size" data-en="Size">Size</span></span>
           <span><b>Android</b></span>
           <span data-hi="Offline bhi chalega" data-en="Works offline too">Offline bhi chalega</span>
         </div>
@@ -336,7 +336,7 @@
         <h3 data-hi="Shadow Hunter — Windows PC" data-en="Shadow Hunter — Windows PC">Shadow Hunter — Windows PC</h3>
         <p data-hi="Poora game computer par — wahi 1000 level, 100 meme awaaz, 100 jagah, 10 bade boss aur Meme Pack upload bhi. Keyboard se khelo, badi screen par maza lo." data-en="The full game on computer — the same 1000 levels, 100 meme sounds, 100 places, 10 big bosses and Meme Pack upload too. Play with the keyboard on a big screen.">Poora game computer par — wahi 1000 level, 100 meme awaaz, 100 jagah, 10 bade boss aur Meme Pack upload bhi. Keyboard se khelo, badi screen par maza lo.</p>
         <div class="dl-meta">
-          <span><b data-hi="Ek File" data-en="One File">Ek File</b> <span>224 MB</span></span>
+          <span><b data-hi="Ek File" data-en="One File">Ek File</b> <span id="dynWinSize">224 MB</span></span>
           <span><b>Windows</b> <span data-hi="Laptop / PC" data-en="Laptop / PC">Laptop / PC</span></span>
           <span data-hi="Offline bhi chalega" data-en="Works offline too">Offline bhi chalega</span>
           <span data-hi="PC par ad nahi aayega" data-en="No ads on PC">PC par ad nahi aayega</span>
@@ -480,7 +480,7 @@
         <li data-hi="Purani awaaz chahiye to Reset dabao — game wale 100 meme wapas aa jayenge." data-en="Want the original sounds back? Tap Reset — the game's 100 memes return.">Purani awaaz chahiye to Reset dabao — game wale 100 meme wapas aa jayenge.</li>
       </ol>
       <p class="note" data-hi="Har meme 1–3 second ka hota hai aur ek level me ek hi baar bajta hai, taaki awaaz game ke hisaab se suit kare." data-en="Every meme is 1–3 seconds and plays only once per level, so each sound suits the moment.">Har meme 1–3 second ka hota hai aur ek level me ek hi baar bajta hai, taaki awaaz game ke hisaab se suit kare.</p>
-      <div class="pack-dl">
+      <div class="pack-dl" id="dynPackDl">
         <button class="btn btn-soon" type="button" disabled data-hi="🎬 Meme Pack File Download — Jald Aa Raha Hai" data-en="🎬 Meme Pack File Download — Coming Soon">🎬 Meme Pack File Download — Jald Aa Raha Hai</button>
       </div>
       <p class="note"><b style="color:var(--teal)" data-hi="Saaf baat:" data-en="To be clear:">Saaf baat:</b> <span data-hi="Meme Pack Download ka button website par lag gaya hai, lekin pack file ka asal download hosting ke baad chalega. Hosting hote hi yahi button se pack file seedha download hogi." data-en="the Meme Pack Download button is on the website, but the actual pack file download will work after hosting. Once hosting is ready, the pack file will download straight from this button.">Meme Pack Download ka button website par lag gaya hai, lekin pack file ka asal download hosting ke baad chalega. Hosting hote hi yahi button se pack file seedha download hogi.</span></p>
@@ -708,6 +708,80 @@
     btn.textContent = next === "hi" ? "English" : "हिंदी (Roman)";
   }
   btn.addEventListener("click", function(){ setLang(lang === "hi" ? "en" : "hi"); });
+
+  /* ---------- Direct system: site-data.json ---------- */
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function bi(hi,en){return ' data-hi="'+esc(hi||"")+'" data-en="'+esc(en||hi||"")+'"';}
+  function applyData(d){
+    try{
+      if(d.homeLines){
+        var t=document.getElementById("dynTag"),i=document.getElementById("dynIntro");
+        if(t&&d.homeLines.tagHi){t.setAttribute("data-hi",d.homeLines.tagHi);t.setAttribute("data-en",d.homeLines.tagEn||d.homeLines.tagHi);}
+        if(i&&d.homeLines.hi){i.setAttribute("data-hi",d.homeLines.hi);i.setAttribute("data-en",d.homeLines.en||d.homeLines.hi);}
+      }
+      var dl={}; (d.downloads||[]).forEach(function(x){dl[x.key||x.id]=x;});
+      var apk=dl.apk||dl.d1, win=dl.windows||dl.d2, pack=dl.memePack||dl.d3;
+      if(apk&&apk.link) document.querySelectorAll('a[href*="Shadow-Hunter.apk"]').forEach(function(a){a.href=apk.link;});
+      if(apk){var v=document.getElementById("dynApkVer"),s=document.getElementById("dynApkSize");
+        if(v&&apk.version)v.textContent=apk.version; if(s&&apk.size)s.textContent=apk.size;}
+      if(win&&win.link) document.querySelectorAll('a[href*="Shadow-Hunter-Windows.zip"]').forEach(function(a){a.href=win.link;});
+      if(win&&win.size){var ws=document.getElementById("dynWinSize"); if(ws)ws.textContent=win.size;
+        document.querySelectorAll('a[href*="Shadow-Hunter-Windows.zip"]').forEach(function(a){
+          a.setAttribute("data-hi","⬇ Windows Game Download Karo ("+win.size+")");
+          a.setAttribute("data-en","⬇ Download the Windows Game ("+win.size+")");});}
+      if(pack&&pack.link&&pack.status==="live"){
+        document.querySelectorAll(".btn-pack").forEach(function(a){
+          a.href=pack.link; a.setAttribute("download","");
+          a.setAttribute("data-hi","🎬 Meme Pack File Download Karo"+(pack.size?" ("+pack.size+")":""));
+          a.setAttribute("data-en","🎬 Download Meme Pack File"+(pack.size?" ("+pack.size+")":""));});
+        var pd=document.getElementById("dynPackDl");
+        if(pd) pd.innerHTML='<a class="btn btn-pack" href="'+esc(pack.link)+'" download'+
+          bi("🎬 Meme Pack File Download Karo"+(pack.size?" ("+pack.size+")":""),
+             "🎬 Download Meme Pack File"+(pack.size?" ("+pack.size+")":""))+">🎬 Meme Pack File Download Karo</a>";
+      }
+      if(d.games&&d.games.length){
+        var g=document.getElementById("dynGames");
+        if(g) g.innerHTML=d.games.map(function(x){
+          if(x.status!=="live") return '<div class="game-soon"><div><div class="plus-big">+</div>'+
+            '<h3'+bi(x.name,x.nameEn||x.name)+">"+esc(x.name)+"</h3>"+
+            "<p"+bi(x.descHi,x.descEn)+">"+esc(x.descHi||"")+"</p></div></div>";
+          return '<div class="game-card">'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.name)+'" loading="lazy" />':"")+
+            '<div class="game-body"><span class="game-badge"'+bi("★ Pehla Game — Download Karo","★ First Game — Download Now")+">★ Pehla Game — Download Karo</span>"+
+            "<h3>"+esc(x.name)+"</h3><p"+bi(x.descHi,x.descEn)+">"+esc(x.descHi||"")+"</p>"+
+            '<div class="cta-row">'+
+            (apk&&apk.link?'<a class="btn btn-play" href="'+esc(apk.link)+'" download'+bi("⬇ Android APK","⬇ Android APK")+">⬇ Android APK</a>":"")+
+            '<a class="btn btn-windows" href="#windows-download"'+bi("🪟 Windows PC","🪟 Windows PC")+">🪟 Windows PC</a>"+
+            '<a class="btn btn-ghost" href="#pack"'+bi("🎬 Meme Pack","🎬 Meme Pack")+">🎬 Meme Pack</a>"+
+            "</div></div></div>";
+        }).join("");
+      }
+      if(d.faqs&&d.faqs.length){
+        var f=document.querySelector("#faq");
+        if(f){ f.querySelectorAll("details").forEach(function(x){x.remove();});
+          d.faqs.forEach(function(x){var det=document.createElement("details");
+            det.innerHTML="<summary"+bi(x.qHi,x.qEn)+">"+esc(x.qHi)+'</summary><div class="ans"'+bi(x.aHi,x.aEn)+">"+esc(x.aHi)+"</div>";
+            f.appendChild(det);}); }
+      }
+      if(d.updates&&d.updates.length){
+        var u=document.querySelector("#updates");
+        if(u){ u.querySelectorAll(".update").forEach(function(x){x.remove();});
+          d.updates.forEach(function(x){var div=document.createElement("div"); div.className="update";
+            var bodyHi=(x.bodyHi||"").split("\n").filter(Boolean), bodyEn=(x.bodyEn||x.bodyHi||"").split("\n").filter(Boolean);
+            div.innerHTML='<span class="ver"'+bi(x.ver||x.date||"Update",x.verEn||x.ver||x.date||"Update")+">"+esc(x.ver||x.date||"Update")+"</span>"+
+              "<div><h3"+bi(x.titleHi||x.textHi,x.titleEn||x.textEn)+">"+esc(x.titleHi||x.textHi||"")+"</h3>"+
+              (bodyHi.length?"<ul>"+bodyHi.map(function(li,ix){return "<li"+bi(li,bodyEn[ix]||li)+">"+esc(li)+"</li>";}).join("")+"</ul>":"")+
+              "</div>";
+            u.appendChild(div);}); }
+      }
+      setLang(lang);
+    }catch(e){/* static content stays */}
+  }
+  fetch("site-data.json?t="+Date.now(),{cache:"no-store"})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){if(d)applyData(d);})
+    .catch(function(){});
+
 
 })();
 </script>
