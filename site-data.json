@@ -1,12 +1,12 @@
 {
   "version": 1,
   "settings": {
-    "siteName": "Websetu Games",
+    "siteName": "Websetu Play",
     "logoText": "W"
   },
   "homeLines": {
-    "tagHi": "Websetu Games ka Pehla Game · Bilkul Free",
-    "tagEn": "The first Websetu Games game · Totally free",
+    "tagHi": "Websetu Play ka Pehla Game · Bilkul Free",
+    "tagEn": "The first Websetu Play game · Totally free",
     "hi": "Chhupa Bhai — moonchh, kala chashma, kaali topi. Guard ki roshni se bacho, peeche se chupke se niklo, aur har level me meme awaaz ke saath jeeto!",
     "en": "Chhupa Bhai — moustache, black glasses, black cap. Dodge the guard lights, slip past quietly, and win every level with meme voices!"
   },
@@ -26,8 +26,8 @@
       "nameEn": "",
       "status": "soon",
       "image": "",
-      "descHi": "Agla game jald aa raha hai. Naya game bante hi yahi Websetu Games ke neeche judega.",
-      "descEn": "The next game is coming soon. It will appear right here under Websetu Games."
+      "descHi": "Agla game jald aa raha hai. Naya game bante hi yahi Websetu Play ke neeche judega.",
+      "descEn": "The next game is coming soon. It will appear right here under Websetu Play."
     }
   ],
   "downloads": [
@@ -54,9 +54,9 @@
       "id": "d3",
       "name": "Meme Pack File",
       "version": "",
-      "size": "3.15 MB",
+      "size": "7.7 MB",
       "status": "live",
-      "link": "https://rboy620039.github.io/websetu-games/downloads/meme-pack.json"
+      "link": "https://websetuplay.in/downloads/meme-pack-female-voice-100.json"
     }
   ],
   "faqs": [
@@ -81,6 +81,17 @@
   ],
   "updates": [
     {
+      "date": "2026-12-17",
+      "ver": "v6.10",
+      "verEn": "v6.10",
+      "titleHi": "Game khulne wali gadbad theek, meme awaaz poori, hero energy zyada",
+      "titleEn": "Game opening fixed, full meme voices, longer hero energy",
+      "textHi": "v6.10 — game khulne wali gadbad theek, meme awaaz poori bajegi, hero ki energy zyada der chalegi.",
+      "textEn": "v6.10 — game opening fixed, meme voices play in full, hero energy lasts longer.",
+      "bodyHi": "Game khulne wali gadbad theek ho gayi, meme awaaz ab poori bajegi beech me kategi nahi, aur hero ki energy zyada der chalegi — upar Energy bar dikhega.",
+      "bodyEn": "The game-opening problem is fixed, meme voices now play in full without cutting midway, and hero energy lasts longer — watch the Energy bar on top."
+    },
+    {
       "date": "2026-12-14",
       "ver": "",
       "verEn": "",
@@ -88,8 +99,8 @@
       "titleEn": "Website is live!",
       "textHi": "Website Live Ho Gayi!",
       "textEn": "Website is live!",
-      "bodyHi": "Websetu Games website live hai — Android APK aur Windows PC, dono download chal rahe hain.",
-      "bodyEn": "The Websetu Games website is live — Android APK and Windows PC downloads are working."
+      "bodyHi": "Websetu Play website live hai — Android APK aur Windows PC, dono download chal rahe hain.",
+      "bodyEn": "The Websetu Play website is live — Android APK and Windows PC downloads are working."
     }
   ]
 }
