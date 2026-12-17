@@ -215,6 +215,81 @@
     .lang-btn{margin-left:auto}
     section{padding-top:42px}
   }
+
+  /* ---------- Mobile redesign (phone-first fixes) ---------- */
+  html,body{overflow-x:hidden}
+  section,header{scroll-margin-top:118px}
+  .mobile-dl-bar{display:none}
+  @media (max-width:760px){
+    body{font-size:16.5px; padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+    .wrap{padding:0 14px}
+    /* Nav: one compact row + one swipeable link row (was wrapping into 3 rows) */
+    .nav-in{flex-wrap:wrap; gap:6px 10px; padding:9px 14px 7px}
+    .brand{font-size:1.12rem}
+    .brand .moon{width:34px;height:34px}
+    .lang-btn{margin-left:auto; min-height:42px; padding:8px 16px}
+    .nav-links{order:3; width:100%; margin-left:0; flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px}
+    .nav-links a{flex:none; min-height:44px; padding:10px 13px; font-size:.95rem; background:var(--panel); border:1px solid var(--line); margin-right:7px}
+    /* Hero: photo on top, text below it (was all stacked over the photo) */
+    .hero{display:flex; flex-direction:column; background:linear-gradient(180deg,var(--bg2),var(--bg))}
+    .hero-img{height:290px; object-position:center 32%}
+    .hero-shade{display:none}
+    .hero-text{position:relative; padding:18px 0 8px; margin-top:-46px}
+    .hero-text .wrap{background:linear-gradient(180deg,rgba(7,13,26,.55),rgba(7,13,26,.96) 34%); border-radius:20px 20px 0 0; padding-top:14px}
+    .hero h1{font-size:2.65rem}
+    .hero-sub{font-size:1.02rem; margin:9px 0 16px}
+    .hero-tag{font-size:.84rem}
+    .cta-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .cta-row .btn-play{grid-column:1/-1}
+    .btn{min-height:56px; padding:14px 16px; font-size:1.02rem; justify-content:center; text-align:center}
+    .btn-download{font-size:1.14rem}
+    .hero-note{font-size:.9rem; text-align:center}
+    /* Stats + sections */
+    .stats{grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+    .stat{padding:14px 8px}
+    section{padding:38px 0 4px}
+    .sec-head h2{font-size:1.85rem}
+    .grid-3,.grid-2,.steps,.road{grid-template-columns:1fr}
+    .card,.step,.pack,.legal{padding:18px 16px}
+    .game-card img,.zone img{height:200px}
+    .game-body,.zone-body{padding:16px}
+    .dl-card{grid-template-columns:1fr; border-radius:20px}
+    .dl-card>img{height:200px; min-height:0}
+    .dl-body{padding:20px 16px}
+    .dl-body h3{font-size:1.42rem}
+    .dl-btns{display:grid; grid-template-columns:1fr; gap:10px}
+    .dl-btns .btn{width:100%}
+    .pack-dl{display:grid; grid-template-columns:1fr}
+    .pack-dl .btn{width:100%}
+    .update{flex-direction:column; gap:10px; padding:16px}
+    .ver{align-self:flex-start}
+    summary{min-height:56px; padding:15px 16px}
+    details .ans{padding:0 16px 16px}
+    .foot-grid{grid-template-columns:1fr; gap:20px}
+    footer{padding-bottom:26px}
+    footer a{min-height:44px; display:flex; align-items:center}
+    footer .btn{width:100%}
+    /* Sticky bottom download bar: thumb-reach, always visible on phone */
+    .mobile-dl-bar{
+      display:grid; grid-template-columns:1.5fr 1fr; gap:10px;
+      position:fixed; left:0; right:0; bottom:0; z-index:60;
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+      background:rgba(7,13,26,.94); backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);
+    }
+    .mobile-dl-bar a{
+      display:flex; align-items:center; justify-content:center; min-height:54px;
+      border-radius:999px; font-weight:800; font-size:1.02rem; text-decoration:none; text-align:center;
+    }
+    .mobile-dl-bar .m-apk{background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#231600; box-shadow:0 6px 20px rgba(255,157,46,.35)}
+    .mobile-dl-bar .m-pack{background:rgba(45,212,191,.12); color:var(--teal); border:1px solid rgba(45,212,191,.55)}
+  }
+  @media (max-width:380px){
+    .hero h1{font-size:2.3rem}
+    .hero-img{height:250px}
+    .cta-row{grid-template-columns:1fr}
+    .brand{font-size:1.05rem}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
   }
@@ -671,7 +746,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h3 class="display" style="font-size:1.3rem">Websetu <span style="color:var(--gold)">Games</span></h3>
+        <h3 class="display" style="font-size:1.3rem">Websetu <span style="color:var(--gold)">Play</span></h3>
         <p data-hi="Ek naam, saare game. Pehla game Shadow Hunter — Chhupa Bhai ka 1000 level wala meme stealth game. Aage ke game bhi yahi judenge!" data-en="One name, all our games. Our first game is Shadow Hunter — Chhupa Bhai's 1000-level meme stealth game. Future games will join here too!">Ek naam, saare game. Pehla game Shadow Hunter — Chhupa Bhai ka 1000 level wala meme stealth game. Aage ke game bhi yahi judenge!</p>
         <a class="btn btn-play" style="min-height:48px;padding:11px 22px" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ Shadow Hunter Download Karo" data-en="⬇ Download Shadow Hunter">⬇ Shadow Hunter Download Karo</a>
       </div>
@@ -702,6 +777,11 @@
     </div>
   </div>
 </footer>
+
+<div class="mobile-dl-bar">
+  <a class="m-apk" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" download data-hi="⬇ APK Download Karo" data-en="⬇ Download APK">⬇ APK Download Karo</a>
+  <a class="m-pack" href="#pack" data-hi="🎬 Meme Pack" data-en="🎬 Meme Pack">🎬 Meme Pack</a>
+</div>
 
 <script>
 (function(){
