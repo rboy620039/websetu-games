@@ -35,7 +35,7 @@
       "key": "apk",
       "id": "d1",
       "name": "Android APK",
-      "version": "v6.10",
+      "version": "v6.11",
       "size": "98.58 MB",
       "status": "live",
       "link": "https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk"
@@ -81,13 +81,24 @@
   ],
   "updates": [
     {
+      "date": "2026-12-19",
+      "ver": "v6.11",
+      "verEn": "v6.11",
+      "titleHi": "Meme awaaz cut wala fix — har awaaz poori bajegi",
+      "titleEn": "Meme voice cut fix — every voice plays in full",
+      "textHi": "v6.11 — meme awaaz cut wala fix, ek awaaz poori bajne ke baad hi dusri bajegi.",
+      "textEn": "v6.11 — meme voice cut fix, the next voice plays only after the current one finishes.",
+      "bodyHi": "Meme awaaz ab beech me nahi kategi — ek awaaz poori bajne ke baad hi dusri bajegi, pause karne par bhi awaaz aadhi nahi kategi.",
+      "bodyEn": "Meme voices no longer cut midway — the next voice plays only after the current one finishes, and pausing will not cut a voice in half."
+    },
+    {
       "date": "2026-12-17",
       "ver": "v6.10",
       "verEn": "v6.10",
       "titleHi": "Game khulne wali gadbad theek, meme awaaz poori, hero energy zyada",
       "titleEn": "Game opening fixed, full meme voices, longer hero energy",
-      "textHi": "Game khulne wali gadbad theek, meme awaaz poori, hero energy zyada",
-      "textEn": "Game opening fixed, full meme voices, longer hero energy",
+      "textHi": "v6.10 — game khulne wali gadbad theek, meme awaaz poori bajegi, hero ki energy zyada der chalegi.",
+      "textEn": "v6.10 — game opening fixed, meme voices play in full, hero energy lasts longer.",
       "bodyHi": "Game khulne wali gadbad theek ho gayi, meme awaaz ab poori bajegi beech me kategi nahi, aur hero ki energy zyada der chalegi — upar Energy bar dikhega.",
       "bodyEn": "The game-opening problem is fixed, meme voices now play in full without cutting midway, and hero energy lasts longer — watch the Energy bar on top."
     },
