@@ -169,6 +169,13 @@ section{padding:58px 0 8px}
 .dl-rows div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .dl-rows span{color:var(--muted)} .dl-rows b{font-weight:700}
 .dl-card .btn{margin-top:auto;width:100%}
+.dl-rows b{text-align:right;overflow-wrap:anywhere}
+.sha{margin:-8px 0 18px;font-size:13px;color:var(--muted)}
+.sha summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:700;color:var(--gold2)}
+.sha code{display:block;overflow-wrap:anywhere;word-break:break-all;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;line-height:1.5;color:#e8dfc8}
+.trust-note{margin-top:18px;border:1px solid rgba(246,184,28,.35);background:rgba(246,184,28,.07);border-radius:16px;padding:16px 18px;color:#e6dcc2;font-size:14.5px;line-height:1.6}
+.ver-note{margin-top:10px;color:var(--muted);font-size:15px;max-width:720px;line-height:1.6}
+.support-actions{display:flex;flex-wrap:wrap;gap:10px}
 
 /* updates */
 .upd{display:grid;gap:12px}
@@ -261,7 +268,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
           <span data-hi="Windows PC" data-en="Windows PC">Windows PC</span>
         </a>
       </div>
-      <p class="hero-meta"><b>v1.11</b> · 98.58 MB · <span data-hi="Ek baar download, hamesha khelo" data-en="Download once, play anytime">Ek baar download, hamesha khelo</span></p>
+      <p class="hero-meta"><b data-hi="Android ka sabse naya v1.11" data-en="Latest Android v1.11">Android ka sabse naya v1.11</b> · 98.58 MB · <span data-hi="Windows PC ka alag version v6.6" data-en="Separate Windows PC version v6.6">Windows PC ka alag version v6.6</span></p>
       <div class="stats">
         <div class="stat"><b>1000</b><span data-hi="LEVEL" data-en="LEVELS">LEVEL</span></div>
         <div class="stat"><b>100</b><span data-hi="MEME AWAAZ" data-en="MEME VOICES">MEME AWAAZ</span></div>
@@ -292,7 +299,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
             <span class="badge" data-hi="● Live Hai" data-en="● Live Now">● Live Hai</span>
             <h3>Shadow Hunter</h3>
             <p id="dynGameDesc" data-hi="1000 level, 100 meme awaaz, 100 jagah aur 10 bade boss. Guard ki roshni se bacho, Chhupa Bhai ko jeetao!" data-en="1000 levels, 100 meme voices, 100 places and 10 big bosses. Dodge the guard lights and help Chhupa Bhai win!">1000 level, 100 meme awaaz, 100 jagah aur 10 bade boss. Guard ki roshni se bacho, Chhupa Bhai ko jeetao!</p>
-            <div class="plat"><span>Android · v1.11</span><span>Windows PC</span><span data-hi="Bilkul Free" data-en="Totally Free">Bilkul Free</span></div>
+            <div class="plat"><span data-hi="Android · sabse naya v1.11" data-en="Android · latest v1.11">Android · sabse naya v1.11</span><span data-hi="Windows PC · alag version v6.6" data-en="Windows PC · separate v6.6">Windows PC · alag version v6.6</span><span data-hi="Meme Pack abhi uplabdh" data-en="Meme Pack available now">Meme Pack abhi uplabdh</span><span data-hi="Bilkul Free" data-en="Totally Free">Bilkul Free</span></div>
             <a class="btn btn-gold" href="#download" data-hi="Abhi Download Karo" data-en="Download Now">Abhi Download Karo</a>
           </div>
         </article>
@@ -367,44 +374,55 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
         <div>
           <p class="kicker" data-hi="Official Download" data-en="Official Download">Official Download</p>
           <h2 data-hi="Apna Version Chuno" data-en="Pick Your Version">Apna Version Chuno</h2>
-          <p data-hi="Teeno download bilkul free hain, seedha WebSetu Play ke official link se." data-en="All three downloads are totally free, straight from the official WebSetu Play links.">Teeno download bilkul free hain, seedha WebSetu Play ke official link se.</p>
+          <p data-hi="Teeno download bilkul free hain. Android ka sabse naya version v1.11 hai; Windows PC ka v6.6 usse alag PC version hai — dono ke number aapas me purana-naya nahi batate. Meme Pack abhi uplabdh hai." data-en="All three downloads are totally free. The latest Android version is v1.11; Windows PC v6.6 is a separate PC version — their numbers do not rank one against the other. The Meme Pack is available now.">Teeno download bilkul free hain. Android ka sabse naya version v1.11 hai; Windows PC ka v6.6 usse alag PC version hai — dono ke number aapas me purana-naya nahi batate. Meme Pack abhi uplabdh hai.</p>
         </div>
       </div>
       <div class="dl">
         <article class="dl-card hot">
           <div class="dl-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 16.8 5.6 20a.9.9 0 0 0 1.6.7l1.7-3.2a13.6 13.6 0 0 0 6.2 0l1.7 3.2a.9.9 0 1 0 1.6-.7l-1.6-3.2c.5-.4.9-.9 1.2-1.4H6c.3.5.7 1 1.2 1.4ZM6 14h12V8.2H6Zm11-7.1 1.4-2A.6.6 0 0 0 17.4 4L16 6a9.4 9.4 0 0 0-8 0L6.6 4a.6.6 0 1 0-1 1L7 6.9A7.6 7.6 0 0 0 6 8.2h12a7.6 7.6 0 0 0-1-1.3Z"/></svg></div>
           <h3>Android APK</h3>
-          <p class="sub" data-hi="Phone ke liye — sabse naya version, progress safe rahega." data-en="For your phone — the newest version, your progress stays safe.">Phone ke liye — sabse naya version, progress safe rahega.</p>
+          <p class="sub" data-hi="Phone ke liye — Android ka sabse naya version, progress safe rahega." data-en="For your phone — the latest Android version, your progress stays safe.">Phone ke liye — Android ka sabse naya version, progress safe rahega.</p>
           <div class="dl-rows">
             <div><span>Version</span><b data-dl-version="apk">v1.11</b></div>
             <div><span data-hi="Size" data-en="Size">Size</span><b data-dl-size="apk">98.58 MB</b></div>
             <div><span data-hi="Keemat" data-en="Price">Keemat</span><b data-hi="Bilkul Free" data-en="Totally Free">Bilkul Free</b></div>
+            <div><span data-hi="Official source" data-en="Official source">Official source</span><b>websetuplay.in → GitHub Release</b></div>
+            <div><span>SHA-256</span><b title="971b3865ab9a589e6b8c99c00e6e3b55c8f91b834b7f9680580851a3fd70cc23">971b3865ab9a…70cc23</b></div>
           </div>
+          <details class="sha"><summary data-hi="Poora SHA-256 checksum dekho" data-en="See full SHA-256 checksum">Poora SHA-256 checksum dekho</summary><code>971b3865ab9a589e6b8c99c00e6e3b55c8f91b834b7f9680580851a3fd70cc23</code></details>
           <a class="btn btn-gold" data-dl-link="apk" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter.apk" data-hi="APK Download Karo" data-en="Download APK">APK Download Karo</a>
         </article>
         <article class="dl-card">
           <div class="dl-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3zM12 4.2 21 3v8.5h-9zM3 13h7.5v7.1L3 19zM12 13h9v8.5l-9-1.3z"/></svg></div>
           <h3>Windows PC</h3>
-          <p class="sub" data-hi="Computer ke liye — ek ZIP file, ad bilkul nahi." data-en="For your computer — one ZIP file, no ads at all.">Computer ke liye — ek ZIP file, ad bilkul nahi.</p>
+          <p class="sub" data-hi="Computer ke liye alag PC version — ek ZIP file, ad bilkul nahi. Ye Android v1.11 se purana ya naya nahi, alag platform ka version hai." data-en="A separate PC version for your computer — one ZIP file, no ads at all. It is neither older nor newer than Android v1.11; it is a different platform version.">Computer ke liye alag PC version — ek ZIP file, ad bilkul nahi. Ye Android v1.11 se purana ya naya nahi, alag platform ka version hai.</p>
           <div class="dl-rows">
             <div><span>Version</span><b data-dl-version="windows">v6.6</b></div>
             <div><span data-hi="Size" data-en="Size">Size</span><b data-dl-size="windows">224 MB</b></div>
             <div><span data-hi="Keemat" data-en="Price">Keemat</span><b data-hi="Bilkul Free" data-en="Totally Free">Bilkul Free</b></div>
+            <div><span data-hi="Official source" data-en="Official source">Official source</span><b>websetuplay.in → GitHub Release</b></div>
+            <div><span>SHA-256</span><b title="be07c523151d5e3d0e0cf23c3a7e5a5031d7aaa28ad2c5c2f93fbee20720cd2a">be07c523151d…0cd2a</b></div>
           </div>
+          <details class="sha"><summary data-hi="Poora SHA-256 checksum dekho" data-en="See full SHA-256 checksum">Poora SHA-256 checksum dekho</summary><code>be07c523151d5e3d0e0cf23c3a7e5a5031d7aaa28ad2c5c2f93fbee20720cd2a</code></details>
           <a class="btn btn-ghost" data-dl-link="windows" href="https://github.com/rboy620039/websetu-games/releases/download/v6.6/Shadow-Hunter-Windows.zip" data-hi="Windows Download Karo" data-en="Download for Windows">Windows Download Karo</a>
         </article>
         <article class="dl-card">
           <div class="dl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></svg></div>
           <h3 data-hi="100 Meme Awaaz Pack" data-en="100 Meme Voice Pack">100 Meme Awaaz Pack</h3>
-          <p class="sub" data-hi="Game me lagane wali free meme awaaz file — 100 awaazein ek file me." data-en="The free meme voice file for the game — 100 voices in one file.">Game me lagane wali free meme awaaz file — 100 awaazein ek file me.</p>
+          <p class="sub" data-hi="Abhi uplabdh hai — game me lagane wali free meme awaaz file, 100 awaazein ek file me." data-en="Available now — the free meme voice file for the game, 100 voices in one file.">Abhi uplabdh hai — game me lagane wali free meme awaaz file, 100 awaazein ek file me.</p>
           <div class="dl-rows">
             <div><span data-hi="Awaazein" data-en="Voices">Awaazein</span><b>100</b></div>
             <div><span data-hi="Size" data-en="Size">Size</span><b data-dl-size="memePack">7.7 MB</b></div>
             <div><span data-hi="Keemat" data-en="Price">Keemat</span><b data-hi="Bilkul Free" data-en="Totally Free">Bilkul Free</b></div>
+            <div><span data-hi="Status" data-en="Status">Status</span><b data-hi="Abhi uplabdh" data-en="Available now">Abhi uplabdh</b></div>
+            <div><span data-hi="Official source" data-en="Official source">Official source</span><b>websetuplay.in</b></div>
+            <div><span>SHA-256</span><b title="c830d4d9b7c2b17d98813e00aa000e0e8a7f8ec1c3532027d49760c0b6ff2f79">c830d4d9b7c2…f2f79</b></div>
           </div>
+          <details class="sha"><summary data-hi="Poora SHA-256 checksum dekho" data-en="See full SHA-256 checksum">Poora SHA-256 checksum dekho</summary><code>c830d4d9b7c2b17d98813e00aa000e0e8a7f8ec1c3532027d49760c0b6ff2f79</code></details>
           <a class="btn btn-ghost" data-dl-link="memePack" href="https://websetuplay.in/downloads/meme-pack-female-voice-100.json" data-hi="Meme Pack Download Karo" data-en="Download Meme Pack">Meme Pack Download Karo</a>
         </article>
       </div>
+      <p class="trust-note" data-hi="Suraksha jaanch: sirf websetuplay.in par diye official link se hi download karo. Download ke baad file ka size aur upar diya SHA-256 checksum milao. Agar phone ya Windows security warning dikhaye, to warning ko andekha karke file mat chalao — file band karke official source se dobara check karo, aur shak ho to Instagram @websetu.global par DM karke poochho." data-en="Safety check: download only from the official links on websetuplay.in. After downloading, match the file size and the SHA-256 checksum above. If your phone or Windows shows a security warning, do not ignore it and run the file — stop, re-check from the official source, and if unsure, ask via Instagram DM @websetu.global.">Suraksha jaanch: sirf websetuplay.in par diye official link se hi download karo. Download ke baad file ka size aur upar diya SHA-256 checksum milao. Agar phone ya Windows security warning dikhaye, to warning ko andekha karke file mat chalao — file band karke official source se dobara check karo, aur shak ho to Instagram @websetu.global par DM karke poochho.</p>
     </div>
   </section>
 
@@ -415,16 +433,17 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
         <div>
           <p class="kicker" data-hi="Taaza Khabar" data-en="Latest Updates">Taaza Khabar</p>
           <h2 data-hi="Kya Naya Aaya" data-en="What's New">Kya Naya Aaya</h2>
+          <p class="ver-note" data-hi="Ye Android version ki history hai. Android ka sabse naya version v1.11 hai; v6.10 jaise number purane Android version hain. Windows PC ka v6.6 alag platform ka version hai." data-en="This is the Android version history. The latest Android version is v1.11; numbers like v6.10 are older Android versions. Windows PC v6.6 is a separate platform version.">Ye Android version ki history hai. Android ka sabse naya version v1.11 hai; v6.10 jaise number purane Android version hain. Windows PC ka v6.6 alag platform ka version hai.</p>
         </div>
       </div>
       <div class="upd" id="dynUpdates">
         <article class="upd-card">
-          <div class="upd-top"><span class="ver">v1.11</span><time>19 Dec 2026</time></div>
+          <div class="upd-top"><span class="ver" data-hi="Android · v1.11 · sabse naya" data-en="Android · v1.11 · latest">Android · v1.11 · sabse naya</span><time>19 Dec 2026</time></div>
           <h3 data-hi="Meme awaaz ab kategi nahi" data-en="Meme voices no longer cut">Meme awaaz ab kategi nahi</h3>
           <p data-hi="Ek time par sirf ek awaaz bajegi, naya meme aaye to purani saaf hat jayegi. Screen seedhi (portrait) lock rahegi." data-en="Only one voice plays at a time; a new meme cleanly replaces the old one. The screen stays locked upright (portrait).">Ek time par sirf ek awaaz bajegi, naya meme aaye to purani saaf hat jayegi. Screen seedhi (portrait) lock rahegi.</p>
         </article>
         <article class="upd-card">
-          <div class="upd-top"><span class="ver">v6.10</span><time>17 Dec 2026</time></div>
+          <div class="upd-top"><span class="ver" data-hi="Android · v6.10 · purana version" data-en="Android · v6.10 · older version">Android · v6.10 · purana version</span><time>17 Dec 2026</time></div>
           <h3 data-hi="Game khulna theek, energy zyada" data-en="Opening fixed, longer energy">Game khulna theek, energy zyada</h3>
           <p data-hi="Game khulne wali gadbad theek ho gayi, meme awaaz poori bajegi, aur hero ki energy zyada der chalegi." data-en="The game-opening problem is fixed, meme voices play in full, and hero energy lasts longer.">Game khulne wali gadbad theek ho gayi, meme awaaz poori bajegi, aur hero ki energy zyada der chalegi.</p>
         </article>
@@ -467,13 +486,16 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
 
       <div class="community">
         <div>
-          <h2 data-hi="Reel dekho, game khelo" data-en="Watch the reels, play the game">Reel dekho, game khelo</h2>
-          <p data-hi="Game ki reel, photo aur naye game ki sabse pehli khabar Instagram par — @websetu.global" data-en="Game reels, photos and the first news of new games on Instagram — @websetu.global">Game ki reel, photo aur naye game ki sabse pehli khabar Instagram par — @websetu.global</p>
+          <h2 data-hi="Madad chahiye? Yahi sampark karo" data-en="Need help? Contact us here">Madad chahiye? Yahi sampark karo</h2>
+          <p data-hi="Koi dikkat, bug report ya download me shak ho to Instagram @websetu.global par DM karo — yahi official support ka rasta hai. Aam sawalon ke jawab upar Sawal-Jawab me bhi hain." data-en="For any problem, bug report or download doubt, DM Instagram @websetu.global — this is the official support route. Common questions are also answered in the FAQ above.">Koi dikkat, bug report ya download me shak ho to Instagram @websetu.global par DM karo — yahi official support ka rasta hai. Aam sawalon ke jawab upar Sawal-Jawab me bhi hain.</p>
         </div>
-        <a class="btn btn-gold" href="https://www.instagram.com/websetu.global" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-          <span data-hi="Instagram Kholo" data-en="Open Instagram">Instagram Kholo</span>
-        </a>
+        <div class="support-actions">
+          <a class="btn btn-gold" href="https://www.instagram.com/websetu.global" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            <span data-hi="Instagram DM — Support" data-en="Instagram DM — Support">Instagram DM — Support</span>
+          </a>
+          <a class="btn btn-ghost" href="#faq"><span data-hi="Sawal-Jawab Dekho" data-en="Read the FAQ">Sawal-Jawab Dekho</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -528,7 +550,7 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
           <li><a href="#privacy">Privacy Policy</a></li>
           <li><a href="#terms" data-hi="Game ke Niyam (Terms)" data-en="Terms">Game ke Niyam (Terms)</a></li>
           <li><a href="#updates" data-hi="Taaza Updates" data-en="Latest Updates">Taaza Updates</a></li>
-          <li><a href="https://www.instagram.com/websetu.global" target="_blank" rel="noopener">Instagram @websetu.global</a></li>
+          <li><a href="https://www.instagram.com/websetu.global" target="_blank" rel="noopener" data-hi="Support / Bug Report — Instagram DM @websetu.global" data-en="Support / Bug Report — Instagram DM @websetu.global">Support / Bug Report — Instagram DM @websetu.global</a></li>
           <li><a href="https://websetuplay.in/" target="_blank" rel="noopener">websetuplay.in</a></li>
         </ul>
       </div>
@@ -601,7 +623,10 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
       document.getElementById("dynUpdates").innerHTML=d.updates.map(function(u){
         var dt=u.date?new Date(u.date+"T00:00:00"):null;
         var ds=dt&&!isNaN(dt)?dt.getDate()+" "+months[dt.getMonth()]+" "+dt.getFullYear():"";
-        return '<article class="upd-card"><div class="upd-top"><span class="ver">'+esc(u.ver||"WebSetu Play")+'</span><time>'+esc(ds)+'</time></div>'
+        var v=u.ver||"WebSetu Play";
+        var vHi=v==="v1.11"?"Android · v1.11 · sabse naya":(/^v\d/.test(v)?"Android · "+v+" · purana version":v);
+        var vEn=v==="v1.11"?"Android · v1.11 · latest":(/^v\d/.test(v)?"Android · "+v+" · older version":v);
+        return '<article class="upd-card"><div class="upd-top"><span class="ver" data-hi="'+esc(vHi)+'" data-en="'+esc(vEn)+'">'+esc(curLang==="hi"?vHi:vEn)+'</span><time>'+esc(ds)+'</time></div>'
           +'<h3 data-hi="'+esc(u.titleHi)+'" data-en="'+esc(u.titleEn||u.titleHi)+'">'+esc(curLang==="hi"?u.titleHi:(u.titleEn||u.titleHi))+'</h3>'
           +'<p data-hi="'+esc(u.bodyHi||u.textHi)+'" data-en="'+esc(u.bodyEn||u.textEn||u.bodyHi||u.textHi)+'">'+esc(curLang==="hi"?(u.bodyHi||u.textHi):(u.bodyEn||u.textEn||u.bodyHi||u.textHi))+'</p></article>';
       }).join("");
