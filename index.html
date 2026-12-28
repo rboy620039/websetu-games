@@ -138,7 +138,6 @@ section{padding:58px 0 8px}
 .gal figure{border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative;background:var(--panel)}
 .gal img{width:100%;height:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .35s ease}
 .gal figure:hover img{transform:scale(1.04)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 11px;font-size:13.5px;font-weight:700;background:linear-gradient(180deg,transparent,rgba(10,11,13,.88))}
 .gal .wide{grid-column:span 2}
 .gal .wide img{aspect-ratio:16/9}
 @media(min-width:820px){.gal .wide{grid-column:span 1}.gal .wide img{aspect-ratio:3/4}}
@@ -282,7 +281,6 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
 .lb img{max-width:96vw;max-height:84vh;width:auto;height:auto;object-fit:contain}
 .lb .lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(21,24,28,.92);color:var(--ivory);font-size:28px;cursor:pointer;z-index:2}
 .lb-prev{left:12px}.lb-next{right:12px}
-.lb-cap{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;font-weight:700;text-shadow:0 2px 12px #000}
 .lb-count{position:absolute;top:22px;left:20px;font-weight:800;color:var(--gold2)}
 .legal a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:859px){.gal{gap:16px}.video-wrap video{max-height:76vh}.play-overlay .play-disc{width:84px;height:84px}.lb .lb-btn{width:48px;height:48px}}
@@ -393,12 +391,12 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
         </div>
       </div>
       <div class="gal">
-        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/shot-kill.webp"><img src="assets/shot-kill.webp" alt="Level 48 — peeche se vaar, kaam tamam" loading="lazy"><figcaption data-hi="Peeche se vaar!" data-en="Strike from behind!">Peeche se vaar!</figcaption></figure>
-        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/shot-godown.webp"><img src="assets/shot-godown.webp" alt="Godown level me guard ki roshni" loading="lazy"><figcaption data-hi="Godown wala level" data-en="The godown level">Godown wala level</figcaption></figure>
-        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/shot-jungle.webp"><img src="assets/shot-jungle.webp" alt="Jungle level me Chhupa Bhai" loading="lazy"><figcaption data-hi="Jungle me chhupna" data-en="Hiding in the jungle">Jungle me chhupna</figcaption></figure>
-        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/zone-haveli.webp"><img src="assets/zone-haveli.webp" alt="Purani haveli wali jagah" loading="lazy"><figcaption data-hi="Haveli zone" data-en="Haveli zone">Haveli zone</figcaption></figure>
-        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/zone-jungle.webp"><img src="assets/zone-jungle.webp" alt="Ghane jungle wali jagah" loading="lazy"><figcaption data-hi="Jungle zone" data-en="Jungle zone">Jungle zone</figcaption></figure>
-        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/zone-barf.webp"><img src="assets/zone-barf.webp" alt="Barf wali thandi jagah" loading="lazy"><figcaption data-hi="Barf zone" data-en="Snow zone">Barf zone</figcaption></figure>
+        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/shot-kill.webp"><img src="assets/shot-kill.webp" alt="Level 48 — peeche se vaar, kaam tamam" loading="lazy"></figure>
+        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/shot-godown.webp"><img src="assets/shot-godown.webp" alt="Godown level me guard ki roshni" loading="lazy"></figure>
+        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/shot-jungle.webp"><img src="assets/shot-jungle.webp" alt="Jungle level me Chhupa Bhai" loading="lazy"></figure>
+        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/zone-haveli.webp"><img src="assets/zone-haveli.webp" alt="Purani haveli wali jagah" loading="lazy"></figure>
+        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/zone-jungle.webp"><img src="assets/zone-jungle.webp" alt="Ghane jungle wali jagah" loading="lazy"></figure>
+        <figure tabindex="0" role="button" aria-label="Photo bada dekho" data-full="assets/zone-barf.webp"><img src="assets/zone-barf.webp" alt="Barf wali thandi jagah" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -670,7 +668,6 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
   <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Pichhli photo">‹</button>
   <img id="lbImg" src="assets/hero-poster.webp" alt="">
   <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Agli photo">›</button>
-  <p class="lb-cap" id="lbCap"></p>
 </div>
 
 <script>
@@ -698,12 +695,11 @@ footer{margin-top:70px;border-top:1px solid var(--line);background:var(--ink2);p
   if(tv&&tp){tp.addEventListener("click",function(){tp.classList.add("hide");tv.play();});
     tv.addEventListener("pause",function(){if(tv.currentTime===0)tp.classList.remove("hide");});}
 
-  // lightbox with prev/next + caption
-  var lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbCap=document.getElementById("lbCap"),lbCount=document.getElementById("lbCount");
+  // lightbox with prev/next (photo only, no caption)
+  var lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbCount=document.getElementById("lbCount");
   var figs=Array.prototype.slice.call(document.querySelectorAll(".gal figure")),lbIdx=0;
   function showLb(i){lbIdx=(i+figs.length)%figs.length;var f=figs[lbIdx];
     lbImg.src=f.getAttribute("data-full");lbImg.alt=f.querySelector("img").alt;
-    lbCap.textContent=f.querySelector("figcaption").textContent;
     lbCount.textContent=(lbIdx+1)+" / "+figs.length;lb.classList.add("open");}
   figs.forEach(function(f,i){
     f.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();showLb(i);}});
